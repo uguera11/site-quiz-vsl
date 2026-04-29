@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espera — Una Última Cosa | Dr. Carlos Jaramillo</title>
+  <meta name="description" content="Antes de salir, tengo una última oferta para ti. El Acelerador Avanzado completo por solo $17." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '980560987982987');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=980560987982987&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <!-- UTMify -->
+  <script
+    src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+    data-utmify-prevent-subids
+    async
+    defer
+  ></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:       #1a7a5e;
+      --green-light: #22a876;
+      --green-glow:  #1fcc8a;
+      --amber:       #f0a800;
+      --red:         #e53e3e;
+      --text-dark:   #1a2332;
+      --text-mid:    #4a5568;
+      --text-light:  #718096;
+      --bg:          #0d1117;
+      --bg-card:     #161c27;
+      --bg-card2:    #1d2535;
+      --border:      #2a3448;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: #e8edf5;
+      min-height: 100vh;
+    }
+
+    /* ── WAIT BAR ── */
+    .wait-bar {
+      background: linear-gradient(90deg, #92400e, #b45309, #92400e);
+      background-size: 200% 100%;
+      animation: slide-grad 3s linear infinite;
+      color: #fef3c7;
+      text-align: center;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    @keyframes slide-grad {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    .wait-bar span { margin: 0 6px; opacity: 0.6; }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topbar-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--green-light);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .topbar-name { font-size: 14px; font-weight: 700; color: #fff; }
+    .topbar-sub  { font-size: 12px; color: var(--text-light); }
+    .topbar-verified { color: var(--green-light); font-size: 12px; margin-left: 4px; }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 36px 16px 80px;
+    }
+
+    /* ── STOP BADGE ── */
+    .stop-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(180,83,9,0.20), rgba(245,158,11,0.12));
+      border: 1px solid rgba(245,158,11,0.35);
+      border-radius: 50px;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 28px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeInDown 0.6s ease both;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── HEADLINE ── */
+    .main-headline {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.24;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 8px;
+      animation: fadeInUp 0.6s ease 0.1s both;
+    }
+    .main-headline .dash {
+      color: #fbbf24;
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-glow), #4ade80);
+      border-radius: 99px;
+      margin: 20px auto 28px;
+    }
+
+    /* ── COPY CARDS ── */
+    .copy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 22px;
+      margin-bottom: 16px;
+      animation: fadeInUp 0.6s ease both;
+    }
+    .copy-card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      color: #fbbf24;
+      background: rgba(245,158,11,0.10);
+      border: 1px solid rgba(245,158,11,0.25);
+      border-radius: 50px;
+      padding: 5px 12px;
+      margin-bottom: 14px;
+    }
+    .copy-card-tag.green {
+      color: var(--green-glow);
+      background: rgba(31,204,138,0.10);
+      border-color: rgba(31,204,138,0.25);
+    }
+    .copy-text {
+      font-size: 15.5px;
+      color: #c8d6e8;
+      line-height: 1.78;
+      margin-bottom: 12px;
+    }
+    .copy-text:last-child { margin-bottom: 0; }
+    .copy-text strong { color: #fff; }
+    .highlight-green { color: var(--green-glow); font-weight: 700; }
+    .highlight-amber { color: #fbbf24; font-weight: 700; }
+
+    /* ── REFRAME BLOCK (quote style) ── */
+    .reframe-block {
+      background: rgba(245,158,11,0.06);
+      border-left: 3px solid #fbbf24;
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 12px 0;
+    }
+    .reframe-block p {
+      font-size: 15px;
+      color: #fef3c7;
+      line-height: 1.75;
+      font-style: italic;
+    }
+    .reframe-block p strong { font-style: normal; color: #fff; }
+
+    /* ── ESSENCIAL HIGHLIGHT ── */
+    .essencial-box {
+      background: linear-gradient(135deg, rgba(31,204,138,0.08), rgba(26,122,94,0.05));
+      border: 1px solid rgba(31,204,138,0.25);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin: 16px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .essencial-box .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      color: #c8d6e8;
+    }
+    .essencial-box .item .ico {
+      font-size: 18px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .essencial-box .item strong { color: #fff; }
+
+    /* ── PRICE SECTION ── */
+    .price-section {
+      background: linear-gradient(135deg, var(--bg-card2), #1a2535);
+      border: 1px solid rgba(34,168,118,0.3);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 0 40px rgba(26,204,138,0.08);
+      animation: fadeInUp 0.6s ease both;
+    }
+    .price-badge {
+      display: inline-block;
+      background: rgba(251,191,36,0.15);
+      border: 1px solid rgba(251,191,36,0.35);
+      color: #fbbf24;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+    .price-compare {
+      font-size: 14px;
+      color: var(--text-light);
+      margin-bottom: 6px;
+    }
+    .price-compare s { color: #718096; }
+    .price-new {
+      font-size: 60px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .price-new sup { font-size: 30px; vertical-align: super; }
+    .price-desc {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+
+    /* ── CTA BUTTON ── */
+    .btn-cta {
+      display: block;
+      width: 100%;
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 30px rgba(34,197,94,0.4);
+      transition: transform 0.15s, box-shadow 0.2s;
+      animation: pulse-btn 2s ease-in-out infinite;
+    }
+    .btn-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+      transform: translateX(-100%);
+      animation: shimmer 2.5s infinite;
+    }
+    @keyframes shimmer { 100% { transform: translateX(100%); } }
+    @keyframes pulse-btn {
+      0%,100% { box-shadow: 0 6px 30px rgba(34,197,94,0.4); transform: scale(1); }
+      50%      { box-shadow: 0 10px 40px rgba(34,197,94,0.7); transform: scale(1.015); }
+    }
+    .btn-cta:hover  { transform: scale(1.02); }
+    .btn-cta:active { transform: scale(0.98); }
+    .btn-price-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .btn-sub  { font-size: 11px; font-weight: 500; opacity: 0.85; text-transform: none; margin-top: 4px; letter-spacing: 0; }
+
+    /* ── SECURITY BADGES ── */
+    .security-row {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .sec-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    /* ── DECLINE LINK ── */
+    .decline-wrap {
+      text-align: center;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .decline-link {
+      font-size: 12px;
+      color: var(--text-light);
+      text-decoration: underline;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .decline-link:hover { color: #e53e3e; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      .main-headline { font-size: 22px; }
+      .price-new { font-size: 48px; }
+      .btn-cta { font-size: 14px; padding: 18px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- WAIT BAR -->
+<div class="wait-bar">
+  🛑 ¡ESPERA! NO CIERRES ESTA PÁGINA <span>·</span> LA OFERTA EXPIRA EN <strong>05:00</strong>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <img class="topbar-avatar" src="../pagina/dr-carlos.png" alt="Dr. Carlos Jaramillo" />
+  <div>
+    <div class="topbar-name">Dr. Carlos Jaramillo <span class="topbar-verified">✓</span></div>
+    <div class="topbar-sub">Cardiólogo Clínico · Experto en Flujo Vascular</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- STOP BADGE -->
+  <div class="stop-badge">
+    🛑 ¡ESPERA! NO CIERRES ESTA PÁGINA
+  </div>
+
+  <!-- HEADLINE -->
+  <h1 class="main-headline">
+    Entiendo... <br/><span class="dash">¿$27 dólares</span> era mucho en este momento?
+  </h1>
+
+  <div class="section-divider"></div>
+
+  <!-- CARD 1 — CORPO DO TEXTO -->
+  <div class="copy-card" style="animation-delay:0.05s">
+    <p class="copy-text">
+      Hermano, sé cómo funcionan las cosas.
+    </p>
+    <p class="copy-text">
+      Tal vez tu tarjeta está al límite, o simplemente sigues dudando si invertir un poco más realmente vale la pena. Te entiendo perfectamente.
+    </p>
+    <div class="reframe-block" style="border-left-color: #ef4444; background: rgba(239,68,68,0.06);">
+      <p style="color: #fca5a5;">Pero como médico, no puedo permitir que te vayas a la cama esta noche con la misma frustración de siempre, sabiendo que yo tengo en mis manos el <strong>acelerador que te daría una erección de roca hoy mismo.</strong></p>
+    </div>
+    <p class="copy-text" style="margin-top:12px; font-weight:700; color:#fbbf24;">
+      No quiero que el dinero sea el obstáculo entre tú y la mejor noche de tu vida.
+    </p>
+  </div>
+
+  <!-- CARD 2 — A OFERTA IRRECUSÁVEL & BULLET POINTS -->
+  <div class="copy-card" style="animation-delay:0.10s; border-color: rgba(34,168,118,0.25);">
+    <div class="copy-card-tag green">💰 Oferta Irresistible</div>
+    <p class="copy-text">
+      Por eso, voy a asumir todo el riesgo y hacer algo que mi equipo financiero odia.
+    </p>
+    <p class="copy-text">
+      Solo por los próximos 3 minutos, te voy a entregar el <strong>Acelerador Avanzado COMPLETO</strong> (el mismo que acabo de ofrecerte por $27) con un descuento extremo.
+    </p>
+    <p class="copy-text" style="font-size:18px; font-weight:800; text-align:center; margin: 16px 0; color: #fff;">
+      Llévatelo TODO por un único pago de solo <span class="highlight-green">$17 dólares.</span>
+    </p>
+    <div class="essencial-box" style="margin-top: 0;">
+      <div class="item">
+        <span class="ico">✅</span>
+        <span><strong>Resultados esta misma noche:</strong> Olvida la espera de 14 días.</span>
+      </div>
+      <div class="item">
+        <span class="ico">✅</span>
+        <span><strong>El ingrediente "gatillo":</strong> Activa la potencia del bicarbonato en menos de 30 minutos.</span>
+      </div>
+      <div class="item">
+        <span class="ico">✅</span>
+        <span><strong>Precio ridículo:</strong> $17 dólares es menos de lo que gastas en un par de cervezas que no solucionan tu problema.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 3 — CHAMADA PARA AÇÃO -->
+  <div class="copy-card" style="animation-delay:0.15s; background: transparent; border: none; padding: 0; text-align: center; margin-bottom: 24px;">
+    <p class="copy-text" style="font-weight:700; color:#fff; font-size:16px;">
+      Es ahora o nunca. Esta es literalmente tu última oportunidad de añadir este acelerador antes de ir a tu área de miembros.
+    </p>
+    <p class="copy-text" style="margin-top:8px; color: #fbbf24; font-weight:700;">
+      👇 HAZ CLIC EN EL BOTÓN VERDE AHORA 👇
+    </p>
+  </div>
+
+  <!-- PRICE + CTA -->
+  <div class="price-section" id="ctaSection" style="animation-delay:0.2s">
+    <div class="price-badge">🔥 Oferta de última oportunidad</div>
+    <div class="price-compare">Acelerador Avanzado Completo:</div>
+    <div class="price-new"><sup>$</sup>17</div>
+    <div class="price-desc">Pago único · Sin mensualidad · Acceso inmediato</div>
+
+    <!-- HOTMART - Sales Funnel Widget -->
+    <!--- sales funnel container --->
+    <div id="hotmart-sales-funnel"></div>
+
+    <!--- script load and setup --->
+    <script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
+    <script>
+    checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')
+    </script>
+    <!-- HOTMART - Sales Funnel Widget -->
+
+    <div class="security-row">
+      <div class="sec-badge">🔒 Pago 100% seguro</div>
+      <div class="sec-badge">⚡ Acceso inmediato</div>
+      <div class="sec-badge">✅ Garantía incluida</div>
+    </div>
+
+
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  // ── ANIMAÇÃO DOS CARDS ────────────────────────────
+  const cards = document.querySelectorAll('.copy-card, .price-section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.style.animationPlayState = 'running';
+    });
+  }, { threshold: 0.08 });
+  cards.forEach(c => {
+    c.style.animationPlayState = 'paused';
+    observer.observe(c);
+  });
+
+  // ── TIMER DE URGÊNCIA (5 MIN) ────────────────────
+  (function() {
+    const bar = document.querySelector('.wait-bar');
+    let total = 5 * 60;
+    function pad(n) { return String(n).padStart(2, '0'); }
+    const tick = setInterval(() => {
+      total--;
+      if (total <= 0) {
+        clearInterval(tick);
+        bar.textContent = '⏰ Oferta expirada. Esta página se cerrará pronto.';
+        return;
+      }
+      const m = Math.floor(total / 60);
+      const s = total % 60;
+      bar.innerHTML = `🛑 ¡ESPERA! NO CIERRES ESTA PÁGINA <span>·</span> LA OFERTA EXPIRA EN <strong>${pad(m)}:${pad(s)}</strong>`;
+    }, 1000);
+  })();
+</script>
+
+</body>
+</html>

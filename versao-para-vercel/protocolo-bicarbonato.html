@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protocolo Bicarbonato – Dr. Carlos Jaramillo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #1a7a5e;
+      --green-light: #22a876;
+      --amber: #f0a800;
+      --text-dark: #1a2332;
+      --text-mid: #4a5568;
+      --text-light: #718096;
+      --bg: #f4f7f4;
+      --card-bg: #ffffff;
+      --border: #d0e8dc;
+      --red: #c0392b;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* ── PRINT ── */
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .page-break { page-break-before: always; }
+      .card { box-shadow: none !important; border: 1px solid #ddd !important; }
+      .cover { page-break-after: always; }
+    }
+
+    /* ── COVER ── */
+    .cover {
+      background: linear-gradient(160deg, #0d4f36 0%, #1a7a5e 55%, #0a3d2a 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      top: -120px; right: -120px;
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      bottom: -80px; left: -80px;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #a8f0ce;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+    }
+    .cover-logo-ring {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.5);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 36px;
+    }
+    .cover h1 {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+    .cover h1 span { color: #6decb5; }
+    .cover-sub {
+      font-size: 18px;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 40px;
+      max-width: 500px;
+    }
+    .cover-divider {
+      width: 60px; height: 3px;
+      background: #6decb5;
+      margin: 0 auto 36px;
+      border-radius: 2px;
+    }
+    .cover-doctor {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 14px 24px;
+      border-radius: 16px;
+      margin-bottom: 32px;
+    }
+    .cover-doctor-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      border: 2px solid #6decb5;
+      object-fit: cover;
+      background: #0d4f36;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      color: #6decb5;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .cover-doctor-info { text-align: left; }
+    .cover-doctor-name { font-size: 15px; font-weight: 700; }
+    .cover-doctor-title { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 2px; }
+    .cover-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    }
+    .cover-pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #e0f7ee;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    /* ── MAIN WRAPPER ── */
+    .wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 48px 32px 80px;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+    }
+    .section-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--green);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .section-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+    .card p {
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 10px;
+    }
+    .card p:last-child { margin-bottom: 0; }
+    .card p strong { color: var(--text-dark); }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight {
+      background: #e8f5f0;
+      border-left: 4px solid var(--green);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    .highlight p {
+      font-size: 15px;
+      color: var(--green);
+      font-weight: 600;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .warning-box {
+      background: #fff8e1;
+      border-left: 4px solid var(--amber);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    .warning-box p { font-size: 14px; color: #7a5c00; margin: 0; line-height: 1.6; }
+
+    /* ── INGREDIENT CARDS ── */
+    .ingredient {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 0;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .ingredient-header {
+      background: var(--green);
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #fff;
+    }
+    .ingredient-num {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.5);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .ingredient-name {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .ingredient-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+      margin-top: 2px;
+    }
+    .ingredient-body { padding: 24px 28px; }
+    .dose-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .dose-item {
+      background: #f0faf6;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .dose-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .dose-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+    .dose-small { font-size: 13px; font-weight: 500; color: var(--text-mid); }
+    .ingredient-body p {
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 10px;
+    }
+    .ingredient-body p:last-child { margin-bottom: 0; }
+    .ingredient-body p strong { color: var(--text-dark); }
+
+    /* ── PROTOCOL STEPS ── */
+    .steps { list-style: none; }
+    .step {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-content {}
+    .step-title { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .step-desc { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+    .step-desc strong { color: var(--green); }
+
+    /* ── TIMELINE ── */
+    .timeline { list-style: none; position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-item { position: relative; padding: 0 0 24px 20px; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -10px; top: 6px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 3px var(--border);
+    }
+    .timeline-day { font-size: 12px; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .timeline-title { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .timeline-desc { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+
+    /* ── FAQ ── */
+    .faq-item {
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: var(--card-bg);
+      box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+    }
+    .faq-q {
+      padding: 18px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .faq-q-icon { color: var(--green); font-size: 18px; flex-shrink: 0; margin-top: -1px; }
+    .faq-a {
+      padding: 0 22px 18px 52px;
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+    .faq-a strong { color: var(--text-dark); }
+
+    /* ── GUARANTEE ── */
+    .guarantee {
+      background: linear-gradient(135deg, #e8f5f0, #d4ece3);
+      border: 2px solid var(--green);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+    }
+    .guarantee-icon { font-size: 50px; margin-bottom: 12px; }
+    .guarantee-title { font-size: 20px; font-weight: 800; color: var(--green); margin-bottom: 10px; }
+    .guarantee-text { font-size: 15px; color: var(--text-mid); line-height: 1.75; max-width: 500px; margin: 0 auto; }
+
+    /* ── SECTION SPACER ── */
+    .section-spacer { height: 48px; }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--green);
+      color: #fff;
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .topbar-left { font-weight: 600; }
+    .topbar-right { font-size: 12px; opacity: 0.8; }
+
+    /* ── PRINT BUTTON ── */
+    .print-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green); color: #fff;
+      border: none; border-radius: 10px;
+      padding: 10px 22px;
+      font-size: 14px; font-weight: 700;
+      cursor: pointer; transition: background 0.2s;
+      font-family: inherit;
+    }
+    .print-btn:hover { background: #155e47; }
+    .print-hint { font-size: 13px; color: var(--text-light); }
+
+    /* ── CHAPTER TITLE ── */
+    .chapter {
+      margin: 48px 0 32px;
+    }
+    .chapter-eyebrow {
+      font-size: 11px; font-weight: 700; color: var(--green);
+      text-transform: uppercase; letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+    .chapter-title {
+      font-size: 30px; font-weight: 800; color: var(--text-dark);
+      line-height: 1.2;
+    }
+    .chapter-line {
+      width: 48px; height: 4px;
+      background: var(--green);
+      border-radius: 2px;
+      margin-top: 12px;
+    }
+
+    /* ── TABLE ── */
+    table {
+      width: 100%; border-collapse: collapse;
+      font-size: 14px; margin: 16px 0;
+    }
+    th {
+      background: var(--green); color: #fff;
+      padding: 12px 16px; text-align: left;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    th:first-child { border-radius: 8px 0 0 0; }
+    th:last-child { border-radius: 0 8px 0 0; }
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-mid);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f8fbf9; }
+    td strong { color: var(--text-dark); }
+
+    /* ── FORMULA BOX ── */
+    .formula-box {
+      background: linear-gradient(135deg, #0d4f36, #1a7a5e);
+      border-radius: 20px;
+      padding: 32px;
+      color: #fff;
+      text-align: center;
+      margin: 24px 0;
+    }
+    .formula-box h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: #a8f0ce;
+    }
+    .formula-items {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .formula-item {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .formula-plus {
+      font-size: 20px;
+      color: #6decb5;
+      font-weight: 800;
+    }
+    .formula-result {
+      background: rgba(255,255,255,0.15);
+      border: 2px solid #6decb5;
+      border-radius: 14px;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #6decb5;
+      display: inline-block;
+    }
+
+    @media (max-width: 600px) {
+      .wrapper { padding: 24px 18px 60px; }
+      .cover h1 { font-size: 30px; }
+      .cover-sub { font-size: 15px; }
+      .ingredient-header { padding: 16px 20px; }
+      .ingredient-body { padding: 18px 20px; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     COVER
+══════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-badge">Protocolo Exclusivo · Acceso Personal</div>
+
+  <div class="cover-logo-ring">🧪</div>
+
+  <h1>Protocolo<br/><span>Bicarbonato</span></h1>
+  <p class="cover-sub">La fórmula de 3 ingredientes para restaurar el flujo vascular y recuperar la función natural</p>
+
+  <div class="cover-divider"></div>
+
+  <div class="cover-doctor">
+    <div class="cover-doctor-avatar">CJ</div>
+    <div class="cover-doctor-info">
+      <div class="cover-doctor-name">Dr. Carlos Jaramillo</div>
+      <div class="cover-doctor-title">Médico Especialista en Bioquímica Vascular</div>
+    </div>
+  </div>
+
+  <div class="cover-pills">
+    <span class="cover-pill">✓ Ingredientes naturales</span>
+    <span class="cover-pill">✓ Sin efectos secundarios</span>
+    <span class="cover-pill">✓ Resultados en 7–21 días</span>
+    <span class="cover-pill">✓ Sin receta médica</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PRINT BAR
+══════════════════════════════════════════ -->
+<div class="print-bar no-print">
+  <button class="print-btn" onclick="window.print()">🖨️ Guardar / Imprimir PDF</button>
+  <span class="print-hint">Guarda este documento en PDF para tenerlo siempre disponible</span>
+</div>
+
+<div class="topbar">
+  <span class="topbar-left">🔒 Protocolo Bicarbonato — Documento Personal y Confidencial</span>
+  <span class="topbar-right">Dr. Carlos Jaramillo</span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CONTENIDO
+══════════════════════════════════════════ -->
+<div class="wrapper">
+
+  <!-- ── INTRODUCCIÓN ── -->
+  <div class="chapter page-break">
+    <div class="chapter-eyebrow">Bienvenida</div>
+    <div class="chapter-title">Por qué existe este protocolo</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <div class="card">
+    <p>
+      Durante más de 15 años trabajando con pacientes que enfrentaban problemas de función eréctil, llegué a una conclusión que cambió completamente mi práctica médica:
+    </p>
+    <div class="highlight">
+      <p>El problema casi nunca está en la mente ni en la testosterona.<br/>Está en las arterias — y específicamente, en las <strong>placas cristalizadas</strong> que obstruyen el flujo sanguíneo.</p>
+    </div>
+    <p>
+      Viagra y Cialis aumentan temporalmente el flujo. Pero no disuelven las placas. Por eso dejan de funcionar, o funcionan cada vez menos, o requieren dosis cada vez mayores.
+    </p>
+    <p>
+      El Protocolo Bicarbonato hace exactamente lo que ningun medicamento convencional hace: <strong>ataca la causa raíz</strong>. Utiliza una combinación específica de 3 ingredientes que actúan en secuencia para disolver la acumulación vascular, restaurar la elasticidad arterial y reactivar la respuesta natural del cuerpo.
+    </p>
+    <p>
+      No es magia. Es bioquímica básica que los laboratorios farmacéuticos no tienen ningún interés en que conozcas.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">¿Qué son las placas cristalizadas?</div>
+    <p>
+      Las arterias del pene son las más pequeñas del sistema cardiovascular — entre 1 y 2 milímetros de diámetro. Esto las hace especialmente vulnerables a la acumulación de desechos metabólicos, calcio oxidado y proteínas dañadas producidas por el estrés, la inflamación y la dieta moderna.
+    </p>
+    <p>
+      Con el tiempo, estos depósitos se endurecen formando lo que llamo "placas cristalizadas" — micro-obstrucciones que reducen el flujo sanguíneo durante la excitación y hacen imposible (o dificultan enormemente) la erección plena.
+    </p>
+    <div class="warning-box">
+      <p>⚠️ <strong>Importante:</strong> Este proceso no tiene síntomas previos. Ocurre silenciosamente durante años. No significa que estés enfermo — significa que tus arterias necesitan limpieza.</p>
+    </div>
+  </div>
+
+  <!-- ── INGREDIENTES ── -->
+  <div class="chapter page-break">
+    <div class="chapter-eyebrow">El protocolo</div>
+    <div class="chapter-title">Los 3 ingredientes</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <div class="formula-box">
+    <h3>La fórmula completa</h3>
+    <div class="formula-items">
+      <div class="formula-item">🧪 Bicarbonato de sodio</div>
+      <span class="formula-plus">+</span>
+      <div class="formula-item">🍋 Jugo de limón</div>
+      <span class="formula-plus">+</span>
+      <div class="formula-item">⚡ L-arginina</div>
+    </div>
+    <div class="formula-result">= Flujo vascular restaurado</div>
+  </div>
+
+  <!-- INGREDIENTE 1 -->
+  <div class="ingredient">
+    <div class="ingredient-header">
+      <div class="ingredient-num">1</div>
+      <div>
+        <div class="ingredient-name">Bicarbonato de Sodio</div>
+        <div class="ingredient-sub">El disolvente primario — actúa desde el día 1</div>
+      </div>
+    </div>
+    <div class="ingredient-body">
+      <p>
+        El bicarbonato de sodio (NaHCO₃) tiene una propiedad poco conocida en el contexto vascular: es capaz de <strong>alcalinizar el microambiente</strong> de los tejidos arteriales, lo que desfavorece la adhesión de los depósitos calcificados a las paredes de los vasos.
+      </p>
+      <p>
+        En términos simples: el bicarbonato hace que las placas sean más fáciles de disolver y que el sistema de limpieza natural del cuerpo (los macrófagos vasculares) pueda actuar con mayor eficiencia.
+      </p>
+
+      <div class="dose-grid">
+        <div class="dose-item">
+          <div class="dose-label">Cantidad diaria</div>
+          <div class="dose-value">½ cucharadita</div>
+          <div class="dose-small">(aprox. 2,5 g)</div>
+        </div>
+        <div class="dose-item">
+          <div class="dose-label">Momento</div>
+          <div class="dose-value">Mañana</div>
+          <div class="dose-small">en ayunas (30 min antes de comer)</div>
+        </div>
+        <div class="dose-item">
+          <div class="dose-label">Duración mínima</div>
+          <div class="dose-value">21 días</div>
+          <div class="dose-small">continuos sin interrupciones</div>
+        </div>
+      </div>
+
+      <div class="highlight">
+        <p>🔑 Asegúrate de usar bicarbonato de sodio <strong>puro de uso alimentario</strong> (el mismo que se usa para hornear). Evita las marcas con aditivos o saborizantes.</p>
+      </div>
+
+      <p><strong>¿Por qué en ayunas?</strong> El estómago vacío maximiza la absorción intestinal del bicarbonato, permitiendo que llegue al torrente sanguíneo con mayor concentración antes de que la digestión lo neutralice.</p>
+    </div>
+  </div>
+
+  <!-- INGREDIENTE 2 -->
+  <div class="ingredient">
+    <div class="ingredient-header" style="background: #155e47;">
+      <div class="ingredient-num">2</div>
+      <div>
+        <div class="ingredient-name">Jugo de Limón Fresco</div>
+        <div class="ingredient-sub">El activador — potencia la acción del ingrediente 1</div>
+      </div>
+    </div>
+    <div class="ingredient-body">
+      <p>
+        El limón no solo es una fuente poderosa de vitamina C (ácido ascórbico) — es también un <strong>agente de limpieza vascular</strong>. Su combinación con el bicarbonato produce una reacción de alcalinización progresiva que es más estable y biocompatible que el bicarbonato solo.
+      </p>
+      <p>
+        La vitamina C del limón actúa simultáneamente como antioxidante, protegiendo el endotelio arterial del daño oxidativo que causa nuevas obstrucciones. <strong>Es el ingrediente que impide que las placas se vuelvan a formar</strong>.
+      </p>
+
+      <div class="dose-grid">
+        <div class="dose-item">
+          <div class="dose-label">Cantidad diaria</div>
+          <div class="dose-value">1 limón</div>
+          <div class="dose-small">exprimido (aprox. 30 ml)</div>
+        </div>
+        <div class="dose-item">
+          <div class="dose-label">Momento</div>
+          <div class="dose-value">Con el ingrediente 1</div>
+          <div class="dose-small">mezclado en el mismo vaso</div>
+        </div>
+        <div class="dose-item">
+          <div class="dose-label">Temperatura</div>
+          <div class="dose-value">Agua tibia</div>
+          <div class="dose-small">200 ml (nunca con agua caliente)</div>
+        </div>
+      </div>
+
+      <div class="warning-box">
+        <p>⚠️ <strong>No sustituyas</strong> el limón recién exprimido por jugo de limón embotellado. Los jugos industriales están pasteurizados y han perdido la mayor parte del ácido ascórbico activo.</p>
+      </div>
+
+      <p><strong>La mezcla:</strong> Agrega primero el ½ limón exprimido en el vaso con agua tibia, luego añade el bicarbonato. Observarás una pequeña efervescencia — esa es la reacción de activación. Bébela inmediatamente.</p>
+    </div>
+  </div>
+
+  <!-- INGREDIENTE 3 -->
+  <div class="ingredient">
+    <div class="ingredient-header" style="background: #0d4f36;">
+      <div class="ingredient-num">3</div>
+      <div>
+        <div class="ingredient-name">L-Arginina</div>
+        <div class="ingredient-sub">El vasodilatador — abre las arterias desde adentro</div>
+      </div>
+    </div>
+    <div class="ingredient-body">
+      <p>
+        La L-arginina es un aminoácido que el cuerpo usa para producir <strong>óxido nítrico (NO)</strong> — la molécula que relaja y dilata las paredes arteriales para permitir el flujo sanguíneo durante la excitación.
+      </p>
+      <p>
+        Es, en esencia, el mecanismo que Viagra imita artificialmente con medicamentos. La diferencia es que la L-arginina <strong>permite que el cuerpo produzca su propio óxido nítrico de forma natural</strong>, sin los efectos secundarios de los medicamentos de síntesis.
+      </p>
+
+      <div class="dose-grid">
+        <div class="dose-item">
+          <div class="dose-label">Dosis diaria</div>
+          <div class="dose-value">3.000 mg</div>
+          <div class="dose-small">(3 g = aprox. 1 cucharadita)</div>
+        </div>
+        <div class="dose-item">
+          <div class="dose-label">Momento</div>
+          <div class="dose-value">Por la noche</div>
+          <div class="dose-small">30 min antes de dormir</div>
+        </div>
+        <div class="dose-item">
+          <div class="dose-label">Forma</div>
+          <div class="dose-value">Polvo o cápsulas</div>
+          <div class="dose-small">L-arginina pura sin aditivos</div>
+        </div>
+      </div>
+
+      <div class="highlight">
+        <p>💡 La L-arginina se encuentra en farmacias, tiendas naturistas y Amazon. Busca "L-arginina pura" sin mezclas energéticas. El polvo es más económico que las cápsulas y igual de efectivo.</p>
+      </div>
+
+      <p>
+        <strong>¿Por qué antes de dormir?</strong> Durante el sueño profundo, el cuerpo realiza su mayor regeneración vascular. Administrar L-arginina en este momento sincroniza su acción con el pico de producción de óxido nítrico nocturno.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── PROTOCOLO DIARIO ── -->
+  <div class="chapter page-break">
+    <div class="chapter-eyebrow">Implementación</div>
+    <div class="chapter-title">Tu rutina diaria</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Rutina de 2 momentos al día</div>
+    <ul class="steps">
+      <li class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">⏰ Al despertar (en ayunas)</div>
+          <div class="step-desc">
+            Prepara la bebida base: <strong>200 ml de agua tibia</strong> + jugo de 1 limón fresco + ½ cucharadita de bicarbonato de sodio.<br/>
+            Bébela en los siguientes 2–3 minutos (no dejes que la efervescencia se pierda).<br/>
+            <strong>Espera 30 minutos</strong> antes de desayunar.
+          </div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">🌙 Antes de dormir (noche)</div>
+          <div class="step-desc">
+            Toma 3.000 mg de <strong>L-arginina</strong> con un vaso de agua a temperatura ambiente.<br/>
+            Hazlo al menos 30 minutos después de la última comida.<br/>
+            Si usas polvo, mézclalo bien en 150–200 ml de agua.
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Tabla de dosificación por peso corporal</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Peso (kg)</th>
+          <th>Bicarbonato</th>
+          <th>Limón</th>
+          <th>L-Arginina</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>40–65 kg</strong></td>
+          <td>½ cucharadita (2,5 g)</td>
+          <td>½ limón</td>
+          <td>2.000 mg</td>
+        </tr>
+        <tr>
+          <td><strong>66–85 kg</strong></td>
+          <td>½ cucharadita (2,5 g)</td>
+          <td>1 limón</td>
+          <td>3.000 mg</td>
+        </tr>
+        <tr>
+          <td><strong>86–105 kg</strong></td>
+          <td>¾ cucharadita (3,5 g)</td>
+          <td>1 limón</td>
+          <td>3.500 mg</td>
+        </tr>
+        <tr>
+          <td><strong>106+ kg</strong></td>
+          <td>¾ cucharadita (3,5 g)</td>
+          <td>1 limón grande</td>
+          <td>4.000 mg</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="warning-box" style="margin-top: 14px;">
+      <p>⚠️ <strong>No superes 1 cucharadita de bicarbonato al día</strong>. Dosis mayores pueden alterar el pH estomacal y causar malestar digestivo. Más no es mejor en este protocolo.</p>
+    </div>
+  </div>
+
+  <!-- ── CRONOGRAMA ── -->
+  <div class="chapter page-break">
+    <div class="chapter-eyebrow">Resultados esperados</div>
+    <div class="chapter-title">Qué esperar semana a semana</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <div class="card">
+    <ul class="timeline">
+      <li class="timeline-item">
+        <div class="timeline-day">Días 1–3</div>
+        <div class="timeline-title">Activación del protocolo</div>
+        <div class="timeline-desc">El cuerpo comienza a alcalinizarse. Es posible que notes mayor energía por las mañanas. Los efectos vasculares aún no son visibles, pero el proceso de disolución ya comenzó internamente.</div>
+      </li>
+      <li class="timeline-item">
+        <div class="timeline-day">Días 4–7</div>
+        <div class="timeline-title">Primeras señales</div>
+        <div class="timeline-desc">Muchos pacientes reportan una mayor sensación de "calor" o mayor sensibilidad en la zona pélvica. Esto indica que el flujo sanguíneo local está comenzando a mejorar. Las erecciones matutinas pueden empezar a ser más frecuentes o más firmes.</div>
+      </li>
+      <li class="timeline-item">
+        <div class="timeline-day">Días 8–14</div>
+        <div class="timeline-title">Cambios notables</div>
+        <div class="timeline-desc">La mayoría de pacientes en casos leves-moderados reportan diferencias claras en firmeza y duración durante esta semana. La L-arginina está en plena acción y la producción de óxido nítrico está optimizada.</div>
+      </li>
+      <li class="timeline-item">
+        <div class="timeline-day">Días 15–21</div>
+        <div class="timeline-title">Estabilización</div>
+        <div class="timeline-desc">Las mejoras se consolidan. El sistema vascular mantiene los cambios sin necesidad del protocolo activo. Para casos moderados-avanzados, continuar hasta el día 30 garantiza resultados más duraderos.</div>
+      </li>
+      <li class="timeline-item">
+        <div class="timeline-day">Día 30+</div>
+        <div class="timeline-title">Mantenimiento (opcional)</div>
+        <div class="timeline-desc">Para mantener los resultados a largo plazo, puedes continuar con el bicarbonato + limón en ayunas 3 veces por semana (no diariamente). La L-arginina puede tomarse según necesidad o antes de situaciones íntimas.</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ── POTENCIADORES ── -->
+  <div class="chapter page-break">
+    <div class="chapter-eyebrow">Acelerado el proceso</div>
+    <div class="chapter-title">Lo que potencia el protocolo</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✅ Hábitos que aceleran los resultados</div>
+    <ul class="steps">
+      <li class="step">
+        <div class="step-num">→</div>
+        <div class="step-content">
+          <div class="step-title">Caminar 20–30 minutos al día</div>
+          <div class="step-desc">El ejercicio aeróbico moderado aumenta la producción natural de óxido nítrico y mejora la circulación periférica. No necesitas ejercicio intenso — solo movimiento constante.</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">→</div>
+        <div class="step-content">
+          <div class="step-title">Reducir el consumo de azúcar procesada</div>
+          <div class="step-desc">El azúcar es el principal promotor de inflamación vascular. Durante el protocolo, reducir o eliminar refrescos, jugos envasados y harinas refinadas maximiza la velocidad de limpieza arterial.</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">→</div>
+        <div class="step-content">
+          <div class="step-title">Hidratación suficiente (2–2,5 litros/día)</div>
+          <div class="step-desc">El bicarbonato necesita agua para moverse eficientemente por el sistema. Una buena hidratación hace que la limpieza vascular sea más efectiva y reduce cualquier posible malestar digestivo.</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">→</div>
+        <div class="step-content">
+          <div class="step-title">Dormir 7–8 horas</div>
+          <div class="step-desc">La reparación vascular ocurre principalmente durante el sueño profundo. Privarte de sueño reduce en hasta un 40% la producción de óxido nítrico nocturno, neutralizando parte del efecto de la L-arginina.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">❌ Lo que frena el protocolo (evítalo durante los 21 días)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Hábito</th>
+          <th>Por qué afecta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tabaco</strong></td>
+          <td>La nicotina destruye el óxido nítrico antes de que actúe. Es el enemigo número 1 de este protocolo.</td>
+        </tr>
+        <tr>
+          <td><strong>Alcohol excesivo</strong></td>
+          <td>Eleva el cortisol, que contrae las arterias y antagoniza directamente la L-arginina.</td>
+        </tr>
+        <tr>
+          <td><strong>Alimentos procesados/fritos</strong></td>
+          <td>Las grasas trans aceleran la formación de nuevas placas, oponiéndose al trabajo del bicarbonato.</td>
+        </tr>
+        <tr>
+          <td><strong>Estrés crónico no manejado</strong></td>
+          <td>El cortisol sostenido reduce la biodisponibilidad del óxido nítrico en hasta un 60%.</td>
+        </tr>
+        <tr>
+          <td><strong>Antiácidos (omeprazol, etc.)</strong></td>
+          <td>Interfieren con la absorción del bicarbonato. Si los tomas, consúltalo con tu médico.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── PREGUNTAS FRECUENTES ── -->
+  <div class="chapter page-break">
+    <div class="chapter-eyebrow">Dudas comunes</div>
+    <div class="chapter-title">Preguntas y respuestas</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q"><span class="faq-q-icon">❓</span> ¿Es seguro tomar bicarbonato todos los días?</div>
+    <div class="faq-a">Sí, en las dosis indicadas. El bicarbonato de sodio es reconocido como seguro por la FDA en dosis de hasta 200 mEq/día. La cantidad del protocolo (2,5–3,5 g) está muy por debajo de ese límite. Personas con hipertensión arterial o enfermedad renal deben consultar con su médico antes de comenzar.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q"><span class="faq-q-icon">❓</span> ¿Puedo tomar L-arginina si ya tomo medicamentos?</div>
+    <div class="faq-a">La L-arginina puede interaccionar con medicamentos para la presión arterial (potencia su efecto) y con nitratos (como nitroglicerina). Si tomas medicamentos cardiovasculares, consulta con tu médico antes de agregar L-arginina. Para personas sin medicación, es completamente segura en las dosis indicadas.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q"><span class="faq-q-icon">❓</span> ¿Qué pasa si no veo resultados en 7 días?</div>
+    <div class="faq-a">Los casos más avanzados (más de 5 años de evolución, mayor acumulación vascular) tardan entre 14 y 21 días en mostrar cambios visibles. <strong>La consistencia es clave</strong> — una dosis saltada no arruina el protocolo, pero saltarse varios días reinicia parcialmente el proceso de limpieza. Continúa hasta completar los 21 días antes de evaluar resultados.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q"><span class="faq-q-icon">❓</span> ¿Puedo combinar este protocolo con Viagra o Cialis?</div>
+    <div class="faq-a">No es recomendable combinar L-arginina con medicamentos vasodilatadores como Viagra o Cialis sin supervisión médica, ya que ambos potencian la dilatación y pueden causar una bajada brusca de presión arterial. Si estás usando medicamentos, consulta con tu médico antes de comenzar.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q"><span class="faq-q-icon">❓</span> ¿Funciona si tengo diabetes?</div>
+    <div class="faq-a">La diabetes tipo 2 es una de las principales causas de daño vascular y placas cristalizadas. El protocolo puede ser especialmente beneficioso en estos casos. Sin embargo, el bicarbonato puede afectar la acidez gástrica y la L-arginina puede interaccionar con ciertos hipoglucemiantes. <strong>Consulta con tu médico endocrinólogo</strong> antes de comenzar si tienes diabetes.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q"><span class="faq-q-icon">❓</span> ¿Los ingredientes son difíciles de conseguir?</div>
+    <div class="faq-a">No. El bicarbonato de sodio se encuentra en cualquier supermercado, en la sección de repostería. Los limones son de fácil acceso en cualquier mercado. La L-arginina en polvo o cápsulas se puede encontrar en farmacias, tiendas naturistas o en Amazon con el término "L-arginina pura". El costo total del protocolo de 21 días es mínimo.</div>
+  </div>
+
+  <!-- ── GARANTÍA ── -->
+  <div class="section-spacer"></div>
+
+  <div class="guarantee">
+    <div class="guarantee-icon">🛡️</div>
+    <div class="guarantee-title">Garantía de Satisfacción</div>
+    <p class="guarantee-text">
+      Si sigues el protocolo durante los 21 días completos con consistencia y no observas ninguna mejora, tienes derecho a solicitar el reembolso total de tu inversión. Estoy tan seguro de que esto funciona que no necesito retenerte si no estás satisfecho. <strong>Tu confianza vale más que tu dinero.</strong>
+    </p>
+  </div>
+
+  <div class="section-spacer"></div>
+
+  <!-- ── FIRMA FINAL ── -->
+  <div class="card" style="text-align: center; background: linear-gradient(135deg, #f0faf6, #e8f5f0);">
+    <div style="font-size: 40px; margin-bottom: 14px;">👨‍⚕️</div>
+    <div style="font-size: 18px; font-weight: 800; color: var(--text-dark); margin-bottom: 6px;">Dr. Carlos Jaramillo</div>
+    <div style="font-size: 14px; color: var(--text-light); margin-bottom: 20px;">Médico Especialista en Bioquímica Vascular y Medicina Funcional</div>
+    <div class="highlight" style="text-align: left;">
+      <p>Recuerda: tu cuerpo tiene la capacidad de recuperarse. Solo necesita las herramientas correctas. Este protocolo TE DA esas herramientas. El resto depende de tu consistencia.</p>
+    </div>
+    <div style="font-size: 13px; color: var(--text-light); margin-top: 20px;">
+      © Protocolo Bicarbonato — Documento personal y confidencial.<br/>
+      No distribuir. Uso exclusivo del titular de este acceso.
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Auto-trigger print dialog if URL has ?pdf=1
+  if (window.location.search.includes('pdf=1')) {
+    window.addEventListener('load', () => setTimeout(() => window.print(), 800));
+  }
+</script>
+
+</body>
+</html>

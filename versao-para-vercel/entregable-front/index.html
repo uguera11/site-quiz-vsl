@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protocolo Bicarbonato | Área de Miembros VIP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0B1121;
+      --bg-panel: rgba(17, 24, 39, 0.7);
+      --bg-card: rgba(30, 41, 59, 0.6);
+      --primary: #10B981;
+      --primary-hover: #059669;
+      --primary-glow: rgba(16, 185, 129, 0.3);
+      --accent: #F59E0B;
+      --accent-glow: rgba(245, 158, 11, 0.2);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-highlight: rgba(16, 185, 129, 0.4);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    /* ─── SIDEBAR ─── */
+    .sidebar {
+      width: 280px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      height: 100vh;
+      z-index: 100;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-header {
+      padding: 32px 24px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), #047857);
+      box-shadow: 0 8px 24px var(--primary-glow);
+      margin-bottom: 16px;
+      font-size: 28px;
+      color: white;
+    }
+
+    .sidebar-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: linear-gradient(to right, #fff, #94A3B8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sidebar-nav {
+      padding: 24px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .nav-item i { font-size: 20px; transition: color 0.2s; }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.1), transparent);
+      color: var(--primary);
+      border-left: 3px solid var(--primary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    .main-wrapper {
+      flex: 1;
+      margin-left: 280px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: white;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      padding: 8px 16px 8px 8px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    /* ─── TABS ─── */
+    .tab-content { display: none; animation: fadeIn 0.4s ease forwards; }
+    .tab-content.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── GLASS CARDS ─── */
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .glass-card.highlight {
+      border-color: var(--border-highlight);
+      box-shadow: 0 8px 32px var(--primary-glow);
+    }
+
+    /* ─── MODULE 1: VIDEO ─── */
+    .video-container {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto 32px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-highlight);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    
+    .video-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      position: relative;
+    }
+
+    .play-btn {
+      width: 64px;
+      height: 64px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+      animation: pulsePlay 2s infinite;
+      margin-bottom: 16px;
+    }
+
+    @keyframes pulsePlay {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      70% { box-shadow: 0 0 0 20px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .instructions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .instruction-step {
+      background: rgba(15, 23, 42, 0.5);
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .step-num {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--primary);
+      border-radius: 50%;
+      text-align: center;
+      line-height: 32px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    /* ─── RECIPE GENERATOR ─── */
+    .generator-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .form-group { margin-bottom: 24px; }
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+    
+    .form-control {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      color: white;
+      padding: 16px;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), #047857);
+      color: white;
+      border: none;
+      padding: 18px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px var(--primary-glow);
+    }
+
+    .recipe-result {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+      border: 1px solid var(--border-highlight);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .recipe-result::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .loading-spinner {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .spinner {
+      width: 48px; height: 48px;
+      border: 4px solid rgba(16, 185, 129, 0.2);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .recipe-content { display: none; }
+    .recipe-content.show { display: block; animation: fadeIn 0.5s ease; }
+    
+    .recipe-ingredient {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .recipe-ingredient:last-child { border-bottom: none; }
+    .ing-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+
+    /* ─── SUPERMARKET LIST ─── */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .check-item:hover { background: rgba(30, 41, 59, 0.8); }
+
+    .check-box {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      border: 2px solid var(--text-muted);
+      display: flex; align-items: center; justify-content: center;
+      color: transparent;
+      transition: all 0.2s;
+    }
+
+    .check-item.done { border-color: var(--primary-glow); background: rgba(16, 185, 129, 0.05); }
+    .check-item.done .check-box {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+    .check-item.done .item-text { text-decoration: line-through; color: var(--text-muted); }
+
+    .item-text { font-size: 18px; font-weight: 500; transition: all 0.2s; flex: 1; }
+    .item-desc { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    /* ─── CALENDAR / SCHEDULE ─── */
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+      margin-top: 32px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 15px;
+      height: 100%; width: 2px;
+      background: var(--border);
+    }
+
+    .time-event {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .time-dot {
+      position: absolute;
+      left: -40px; top: 0;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--bg-base);
+      border: 2px solid var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--primary);
+      transform: translateX(-50%);
+    }
+
+    .time-event.accent .time-dot { border-color: var(--accent); color: var(--accent); }
+
+    .time-content {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: 16px;
+    }
+
+    .time-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: white; display: flex; align-items: center; gap: 8px;}
+    .time-title span { background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600;}
+
+    /* RESPONSIVE */
+    .menu-toggle { display: none; }
+    
+    @media (max-width: 1024px) {
+      .generator-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-wrapper { margin-left: 0; padding: 20px; }
+      .menu-toggle { 
+        display: block; 
+        background: none; 
+        border: none; 
+        color: white; 
+        font-size: 24px; 
+        cursor: pointer;
+        margin-right: 16px;
+      }
+      .top-header { justify-content: flex-start; }
+      .page-title { font-size: 24px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-badge">
+        <i class="ri-flask-fill"></i>
+      </div>
+      <div class="sidebar-title">Acelerador Avanzado</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" onclick="switchTab('protocolo', this)">
+        <i class="ri-play-circle-line"></i>
+        <span>1. El Protocolo Base</span>
+      </a>
+      <a class="nav-item" onclick="switchTab('generador', this)">
+        <i class="ri-equalizer-line"></i>
+        <span>2. Generador de Recetas</span>
+      </a>
+      <a class="nav-item" onclick="switchTab('lista', this)">
+        <i class="ri-shopping-cart-2-line"></i>
+        <span>3. Lista de Supermercado</span>
+      </a>
+      <a class="nav-item" onclick="switchTab('cronograma', this)">
+        <i class="ri-calendar-check-line"></i>
+        <span>4. Cronograma de Limpieza</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <main class="main-wrapper">
+    <header class="top-header">
+      <button class="menu-toggle" onclick="toggleSidebar()"><i class="ri-menu-2-line"></i></button>
+      <h1 class="page-title" id="pageTitle">Módulo 1: El Protocolo Base</h1>
+      <div class="user-profile">
+        <div class="user-avatar">VIP</div>
+        <span style="font-size: 14px; font-weight: 500;">Acceso Total</span>
+      </div>
+    </header>
+
+    <!-- TAB: PROTOCOLO -->
+    <div id="tab-protocolo" class="tab-content active">
+      <div class="glass-card highlight" style="max-width: 900px; margin: 0 auto;">
+        
+        <!-- HEADER -->
+        <div style="text-align: center; margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 32px;">
+          <div class="logo-badge" style="margin: 0 auto 16px;">🧪</div>
+          <h2 style="color: var(--primary); font-size: 36px; margin-bottom: 8px;">Protocolo Bicarbonato</h2>
+          <p style="color: var(--text-muted); font-size: 16px;">La fórmula de 3 ingredientes para restaurar el flujo vascular y recuperar la función natural.</p>
+          
+          <div style="display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; background: rgba(15,23,42,0.5); display: inline-flex; padding: 12px 24px; border-radius: 50px; border: 1px solid var(--border);">
+            <div style="width: 40px; height: 40px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white;">CJ</div>
+            <div style="text-align: left;">
+              <div style="font-weight: 700; color: white;">Dr. Carlos Jaramillo</div>
+              <div style="font-size: 12px; color: var(--text-muted);">Médico Especialista en Bioquímica Vascular</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BIENVENIDA -->
+        <h3 style="color: white; margin-bottom: 16px; font-size: 24px; display: flex; align-items: center; gap: 12px;"><i class="ri-information-line" style="color: var(--primary);"></i> Por qué existe este protocolo</h3>
+        <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">Durante más de 15 años trabajando con pacientes que enfrentaban problemas de función eréctil, llegué a una conclusión que cambió completamente mi práctica médica:</p>
+        
+        <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--primary); padding: 16px 24px; border-radius: 0 12px 12px 0; margin-bottom: 16px;">
+          <p style="color: white; font-weight: 600; line-height: 1.6;">El problema casi nunca está en la mente ni en la testosterona. Está en las arterias — y específicamente, en las <strong>placas cristalizadas</strong> que obstruyen el flujo sanguíneo.</p>
+        </div>
+
+        <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">Viagra y Cialis aumentan temporalmente el flujo. Pero no disuelven las placas. Por eso dejan de funcionar, o funcionan cada vez menos, o requieren dosis cada vez mayores.</p>
+        <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">El Protocolo Bicarbonato hace exactamente lo que ningun medicamento convencional hace: ataca la causa raíz. Utiliza una combinación específica de 3 ingredientes que actúan en secuencia para disolver la acumulación vascular, restaurar la elasticidad arterial y reactivar la respuesta natural del cuerpo.</p>
+        <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 32px;">No es magia. Es bioquímica básica que los laboratorios farmacéuticos no tienen ningún interés en que conozcas.</p>
+
+        <!-- PLACAS -->
+        <h3 style="color: white; margin-bottom: 16px; font-size: 20px;">¿Qué son las placas cristalizadas?</h3>
+        <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">Las arterias del pene son las más pequeñas del sistema cardiovascular — entre 1 y 2 milímetros de diámetro. Esto las hace especialmente vulnerables a la acumulación de desechos metabólicos, calcio oxidado y proteínas dañadas producidas por el estrés, la inflamación y la dieta moderna.</p>
+        <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">Con el tiempo, estos depósitos se endurecen formando lo que llamo "placas cristalizadas" — micro-obstrucciones que reducen el flujo sanguíneo durante la excitación y hacen imposible (o dificultan enormemente) la erección plena.</p>
+
+        <div style="background: rgba(245, 158, 11, 0.1); border-left: 4px solid var(--accent); padding: 16px 24px; border-radius: 0 12px 12px 0; margin-bottom: 40px;">
+          <p style="color: #fcd34d; font-size: 14px;">⚠️ <strong>Importante:</strong> Este proceso no tiene síntomas previos. Ocurre silenciosamente durante años. No significa que estés enfermo — significa que tus arterias necesitan limpieza.</p>
+        </div>
+
+        <!-- LOS 3 INGREDIENTES -->
+        <div style="border-top: 1px solid var(--border); padding-top: 32px; margin-bottom: 32px;">
+          <h2 style="color: var(--primary); font-size: 28px; text-align: center; margin-bottom: 24px;">El Protocolo: Los 3 Ingredientes</h2>
+          
+          <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(15, 23, 42, 0.8)); padding: 24px; border-radius: 16px; text-align: center; border: 1px solid var(--border-highlight); margin-bottom: 40px;">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 18px; font-weight: 600; color: white; flex-wrap: wrap;">
+              <span>🧪 Bicarbonato de sodio</span>
+              <span style="color: var(--primary);">+</span>
+              <span>🍋 Jugo de limón</span>
+              <span style="color: var(--primary);">+</span>
+              <span>⚡ L-arginina</span>
+            </div>
+            <div style="margin-top: 16px; color: var(--primary); font-weight: 800; font-size: 20px;">= Flujo vascular restaurado</div>
+          </div>
+
+          <!-- ING 1 -->
+          <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 24px;">
+            <div style="background: rgba(16, 185, 129, 0.2); padding: 16px 24px; display: flex; align-items: center; gap: 16px;">
+              <div style="width: 40px; height: 40px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 20px;">1</div>
+              <div>
+                <h4 style="color: white; font-size: 18px; margin: 0;">Bicarbonato de Sodio</h4>
+                <p style="color: #a7f3d0; font-size: 13px; margin: 0;">El disolvente primario — actúa desde el día 1</p>
+              </div>
+            </div>
+            <div style="padding: 24px;">
+              <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">El bicarbonato de sodio (NaHCO₃) tiene una propiedad poco conocida en el contexto vascular: es capaz de alcalinizar el microambiente de los tejidos arteriales, lo que desfavorece la adhesión de los depósitos calcificados a las paredes de los vasos.</p>
+              <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">En términos simples: el bicarbonato hace que las placas sean más fáciles de disolver y que el sistema de limpieza natural del cuerpo (los macrófagos vasculares) pueda actuar con mayor eficiencia.</p>
+              
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; text-align: center;">
+                <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px;">
+                  <div style="font-size: 12px; color: var(--primary); font-weight: bold; text-transform: uppercase;">Cantidad</div>
+                  <div style="color: white; font-weight: bold; font-size: 16px;">½ cucharadita</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">(2,5 g)</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px;">
+                  <div style="font-size: 12px; color: var(--primary); font-weight: bold; text-transform: uppercase;">Momento</div>
+                  <div style="color: white; font-weight: bold; font-size: 16px;">Mañana</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">en ayunas</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px;">
+                  <div style="font-size: 12px; color: var(--primary); font-weight: bold; text-transform: uppercase;">Duración</div>
+                  <div style="color: white; font-weight: bold; font-size: 16px;">21 días</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">continuos</div>
+                </div>
+              </div>
+              <p style="color: var(--text-muted); font-size: 14px;">🔑 <strong>Nota:</strong> Asegúrate de usar bicarbonato puro de uso alimentario (para hornear). ¿Por qué en ayunas? El estómago vacío maximiza la absorción intestinal, permitiendo que llegue al torrente sanguíneo con mayor concentración.</p>
+            </div>
+          </div>
+
+          <!-- ING 2 -->
+          <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 24px;">
+            <div style="background: rgba(245, 158, 11, 0.2); padding: 16px 24px; display: flex; align-items: center; gap: 16px;">
+              <div style="width: 40px; height: 40px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 20px;">2</div>
+              <div>
+                <h4 style="color: white; font-size: 18px; margin: 0;">Jugo de Limón Fresco</h4>
+                <p style="color: #fde68a; font-size: 13px; margin: 0;">El activador — potencia la acción del ingrediente 1</p>
+              </div>
+            </div>
+            <div style="padding: 24px;">
+              <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">El limón no solo es una fuente poderosa de vitamina C — es también un agente de limpieza vascular. Su combinación con el bicarbonato produce una reacción de alcalinización progresiva que es más estable.</p>
+              <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">La vitamina C actúa simultáneamente como antioxidante, protegiendo el endotelio del daño oxidativo. Es el ingrediente que impide que las placas se vuelvan a formar.</p>
+              
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; text-align: center;">
+                <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px;">
+                  <div style="font-size: 12px; color: var(--accent); font-weight: bold; text-transform: uppercase;">Cantidad</div>
+                  <div style="color: white; font-weight: bold; font-size: 16px;">1 limón</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">exprimido (30ml)</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px;">
+                  <div style="font-size: 12px; color: var(--accent); font-weight: bold; text-transform: uppercase;">Mezcla</div>
+                  <div style="color: white; font-weight: bold; font-size: 16px;">Junto al Bicarbonato</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">mismo vaso</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px;">
+                  <div style="font-size: 12px; color: var(--accent); font-weight: bold; text-transform: uppercase;">Base</div>
+                  <div style="color: white; font-weight: bold; font-size: 16px;">Agua tibia</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">200 ml</div>
+                </div>
+              </div>
+              <p style="color: var(--text-muted); font-size: 14px;">⚠️ <strong>Importante:</strong> No sustituyas el limón recién exprimido por jugo de limón embotellado (están pasteurizados y pierden el ácido ascórbico activo). Observarás una pequeña efervescencia al mezclar — esa es la reacción. Bébela de inmediato.</p>
+            </div>
+          </div>
+
+          <!-- ING 3 -->
+          <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 40px;">
+            <div style="background: rgba(59, 130, 246, 0.2); padding: 16px 24px; display: flex; align-items: center; gap: 16px;">
+              <div style="width: 40px; height: 40px; background: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 20px;">3</div>
+              <div>
+                <h4 style="color: white; font-size: 18px; margin: 0;">L-Arginina</h4>
+                <p style="color: #bfdbfe; font-size: 13px; margin: 0;">El vasodilatador — abre las arterias desde adentro</p>
+              </div>
+            </div>
+            <div style="padding: 24px;">
+              <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">La L-arginina es un aminoácido que el cuerpo usa para producir óxido nítrico (NO) — la molécula que relaja y dilata las paredes arteriales para permitir el flujo sanguíneo durante la excitación.</p>
+              <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">Es el mecanismo que las pastillas imitan artificialmente. La diferencia es que la L-arginina permite que el cuerpo produzca su propio óxido nítrico de forma natural y segura.</p>
+              
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; text-align: center;">
+                <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px;">
+                  <div style="font-size: 12px; color: #3b82f6; font-weight: bold; text-transform: uppercase;">Dosis</div>
+                  <div style="color: white; font-weight: bold; font-size: 16px;">3.000 mg</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">(aprox 3g)</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px;">
+                  <div style="font-size: 12px; color: #3b82f6; font-weight: bold; text-transform: uppercase;">Momento</div>
+                  <div style="color: white; font-weight: bold; font-size: 16px;">Noche</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">30m antes de dormir</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px;">
+                  <div style="font-size: 12px; color: #3b82f6; font-weight: bold; text-transform: uppercase;">Formato</div>
+                  <div style="color: white; font-weight: bold; font-size: 16px;">Polvo o Cápsula</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">Pura sin aditivos</div>
+                </div>
+              </div>
+              <p style="color: var(--text-muted); font-size: 14px;">💡 <strong>¿Por qué antes de dormir?</strong> Durante el sueño profundo, el cuerpo realiza su mayor regeneración vascular. Administrar L-arginina en este momento sincroniza su acción con el pico de producción nocturna de óxido nítrico.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RUTINA DIARIA -->
+        <div style="border-top: 1px solid var(--border); padding-top: 32px; margin-bottom: 32px;">
+          <h2 style="color: var(--primary); font-size: 28px; text-align: center; margin-bottom: 24px;">Implementación: Tu rutina diaria</h2>
+          
+          <div style="background: rgba(15, 23, 42, 0.6); padding: 24px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 32px;">
+            <div style="display: flex; gap: 16px; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border);">
+              <div style="width: 48px; height: 48px; background: rgba(245, 158, 11, 0.2); color: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;"><i class="ri-sun-fill"></i></div>
+              <div>
+                <h4 style="color: white; font-size: 18px; margin-bottom: 8px;">1. Al despertar (en ayunas)</h4>
+                <ul style="color: var(--text-muted); line-height: 1.6; padding-left: 20px; font-size: 15px;">
+                  <li style="margin-bottom: 4px;">Prepara la bebida base: 200 ml de agua tibia + jugo de 1 limón fresco + ½ cucharadita de bicarbonato de sodio.</li>
+                  <li style="margin-bottom: 4px;">Bébela en los siguientes 2–3 minutos (no dejes que la efervescencia se pierda).</li>
+                  <li>Espera 30 minutos antes de desayunar.</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div style="display: flex; gap: 16px;">
+              <div style="width: 48px; height: 48px; background: rgba(59, 130, 246, 0.2); color: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;"><i class="ri-moon-fill"></i></div>
+              <div>
+                <h4 style="color: white; font-size: 18px; margin-bottom: 8px;">2. Antes de dormir (noche)</h4>
+                <ul style="color: var(--text-muted); line-height: 1.6; padding-left: 20px; font-size: 15px;">
+                  <li style="margin-bottom: 4px;">Toma 3.000 mg de L-arginina con un vaso de agua a temperatura ambiente.</li>
+                  <li style="margin-bottom: 4px;">Hazlo al menos 30 minutos después de la última comida.</li>
+                  <li>Si usas polvo, mézclalo bien en 150–200 ml de agua.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- TABLA DE DOSIS -->
+          <h4 style="color: white; margin-bottom: 16px; font-size: 18px;">Tabla de dosificación por peso corporal</h4>
+          <div style="overflow-x: auto; margin-bottom: 24px;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; background: rgba(15, 23, 42, 0.6); border-radius: 12px; overflow: hidden;">
+              <thead>
+                <tr style="background: rgba(16, 185, 129, 0.2);">
+                  <th style="padding: 12px 16px; color: var(--primary); font-weight: 700;">Peso (kg)</th>
+                  <th style="padding: 12px 16px; color: var(--primary); font-weight: 700;">Bicarbonato</th>
+                  <th style="padding: 12px 16px; color: var(--primary); font-weight: 700;">Limón</th>
+                  <th style="padding: 12px 16px; color: var(--primary); font-weight: 700;">L-Arginina</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 16px; color: white;">40–65 kg</td>
+                  <td style="padding: 12px 16px; color: var(--text-muted);">½ cdta (2,5g)</td>
+                  <td style="padding: 12px 16px; color: var(--text-muted);">½ limón</td>
+                  <td style="padding: 12px 16px; color: var(--text-muted);">2.000 mg</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 16px; color: white;">66–85 kg</td>
+                  <td style="padding: 12px 16px; color: var(--text-muted);">½ cdta (2,5g)</td>
+                  <td style="padding: 12px 16px; color: var(--text-muted);">1 limón</td>
+                  <td style="padding: 12px 16px; color: var(--text-muted);">3.000 mg</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 16px; color: white;">86–105 kg</td>
+                  <td style="padding: 12px 16px; color: var(--text-muted);">¾ cdta (3,5g)</td>
+                  <td style="padding: 12px 16px; color: var(--text-muted);">1 limón</td>
+                  <td style="padding: 12px 16px; color: var(--text-muted);">3.500 mg</td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px 16px; color: white;">106+ kg</td>
+                  <td style="padding: 12px 16px; color: var(--text-muted);">¾ cdta (3,5g)</td>
+                  <td style="padding: 12px 16px; color: var(--text-muted);">1 limón grande</td>
+                  <td style="padding: 12px 16px; color: var(--text-muted);">4.000 mg</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="color: #ef4444; font-size: 14px;">⚠️ <strong>Nunca superes 1 cucharadita de bicarbonato al día.</strong> Dosis mayores pueden alterar el pH estomacal. Más no es mejor en este protocolo.</p>
+        </div>
+
+        <!-- RESULTADOS -->
+        <div style="border-top: 1px solid var(--border); padding-top: 32px; margin-bottom: 32px;">
+          <h2 style="color: var(--primary); font-size: 28px; text-align: center; margin-bottom: 24px;">Qué esperar semana a semana</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="background: rgba(15, 23, 42, 0.4); border-left: 4px solid var(--border); padding: 16px 24px; border-radius: 0 12px 12px 0;">
+              <strong style="color: white; font-size: 16px; display: block; margin-bottom: 4px;">Días 1–3: Activación</strong>
+              <p style="color: var(--text-muted); font-size: 14px; margin: 0;">El cuerpo comienza a alcalinizarse. Mayor energía matutina. El proceso de disolución ya comenzó internamente.</p>
+            </div>
+            <div style="background: rgba(15, 23, 42, 0.4); border-left: 4px solid var(--primary-glow); padding: 16px 24px; border-radius: 0 12px 12px 0;">
+              <strong style="color: white; font-size: 16px; display: block; margin-bottom: 4px;">Días 4–7: Primeras señales</strong>
+              <p style="color: var(--text-muted); font-size: 14px; margin: 0;">Mayor sensación de "calor" o sensibilidad en la zona pélvica. Las erecciones matutinas pueden empezar a ser más frecuentes o firmes.</p>
+            </div>
+            <div style="background: rgba(15, 23, 42, 0.4); border-left: 4px solid var(--primary); padding: 16px 24px; border-radius: 0 12px 12px 0;">
+              <strong style="color: white; font-size: 16px; display: block; margin-bottom: 4px;">Días 8–14: Cambios notables</strong>
+              <p style="color: var(--text-muted); font-size: 14px; margin: 0;">Pacientes en casos leves-moderados reportan diferencias claras en firmeza y duración. La producción de óxido nítrico está optimizada.</p>
+            </div>
+            <div style="background: rgba(15, 23, 42, 0.4); border-left: 4px solid var(--primary); padding: 16px 24px; border-radius: 0 12px 12px 0;">
+              <strong style="color: white; font-size: 16px; display: block; margin-bottom: 4px;">Días 15–21: Estabilización</strong>
+              <p style="color: var(--text-muted); font-size: 14px; margin: 0;">Las mejoras se consolidan sin necesidad del protocolo activo. Para casos avanzados, continuar hasta el día 30 garantiza resultados más duraderos.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACELERADORES -->
+        <div style="border-top: 1px solid var(--border); padding-top: 32px; margin-bottom: 32px;">
+          <h2 style="color: white; font-size: 24px; margin-bottom: 24px;"><i class="ri-rocket-line" style="color: var(--accent);"></i> Acelerado el proceso</h2>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+            <div style="background: rgba(16, 185, 129, 0.05); padding: 24px; border-radius: 16px; border: 1px solid rgba(16, 185, 129, 0.2);">
+              <h4 style="color: var(--primary); margin-bottom: 16px;"><i class="ri-check-line"></i> Hábitos positivos</h4>
+              <ul style="color: var(--text-muted); padding-left: 20px; font-size: 14px; line-height: 1.6;">
+                <li style="margin-bottom: 8px;"><strong>Caminar 20-30m/día:</strong> Aumenta la producción natural de óxido nítrico.</li>
+                <li style="margin-bottom: 8px;"><strong>Reducir azúcar:</strong> El azúcar es el principal promotor de inflamación vascular.</li>
+                <li style="margin-bottom: 8px;"><strong>Hidratación (2L):</strong> El bicarbonato necesita agua para limpiar.</li>
+                <li><strong>Dormir 7-8h:</strong> La reparación vascular ocurre en el sueño profundo.</li>
+              </ul>
+            </div>
+            <div style="background: rgba(239, 68, 68, 0.05); padding: 24px; border-radius: 16px; border: 1px solid rgba(239, 68, 68, 0.2);">
+              <h4 style="color: #ef4444; margin-bottom: 16px;"><i class="ri-close-line"></i> Evitar (frena el proceso)</h4>
+              <ul style="color: var(--text-muted); padding-left: 20px; font-size: 14px; line-height: 1.6;">
+                <li style="margin-bottom: 8px;"><strong>Tabaco:</strong> La nicotina destruye el óxido nítrico antes de que actúe.</li>
+                <li style="margin-bottom: 8px;"><strong>Alcohol excesivo:</strong> Contrae las arterias y antagoniza la L-arginina.</li>
+                <li style="margin-bottom: 8px;"><strong>Fritos/Procesados:</strong> Las grasas trans crean nuevas placas.</li>
+                <li><strong>Antiácidos (Omeprazol):</strong> Interfieren con la absorción del bicarbonato.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div style="border-top: 1px solid var(--border); padding-top: 32px; margin-bottom: 32px;">
+          <h2 style="color: white; font-size: 24px; margin-bottom: 24px;">Dudas Comunes</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="background: rgba(15, 23, 42, 0.6); padding: 16px 24px; border-radius: 12px; border: 1px solid var(--border);">
+              <strong style="color: white; display: block; margin-bottom: 8px;">¿Es seguro tomar bicarbonato todos los días?</strong>
+              <p style="color: var(--text-muted); font-size: 14px; margin: 0; line-height: 1.6;">Sí, en las dosis indicadas. Está muy por debajo del límite diario. Personas con hipertensión o daño renal deben consultar al médico.</p>
+            </div>
+            <div style="background: rgba(15, 23, 42, 0.6); padding: 16px 24px; border-radius: 12px; border: 1px solid var(--border);">
+              <strong style="color: white; display: block; margin-bottom: 8px;">¿Puedo combinar esto con Viagra o Cialis?</strong>
+              <p style="color: var(--text-muted); font-size: 14px; margin: 0; line-height: 1.6;">No es recomendable combinar L-arginina con estos medicamentos sin supervisión médica, ya que ambos dilatan las arterias y pueden bajar la presión bruscamente.</p>
+            </div>
+            <div style="background: rgba(15, 23, 42, 0.6); padding: 16px 24px; border-radius: 12px; border: 1px solid var(--border);">
+              <strong style="color: white; display: block; margin-bottom: 8px;">¿Qué pasa si no veo resultados en 7 días?</strong>
+              <p style="color: var(--text-muted); font-size: 14px; margin: 0; line-height: 1.6;">Los casos más avanzados (más de 5 años de evolución) tardan entre 14 y 21 días. La consistencia es clave. Completa los 21 días.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GARANTIA -->
+        <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(4, 120, 87, 0.2)); padding: 32px; border-radius: 16px; border: 1px solid var(--border-highlight); text-align: center;">
+          <div style="font-size: 40px; margin-bottom: 16px;">🛡️</div>
+          <h3 style="color: white; margin-bottom: 16px;">Garantía de Satisfacción</h3>
+          <p style="color: var(--text-muted); line-height: 1.6; max-width: 600px; margin: 0 auto;">Si sigues el protocolo durante los 21 días completos con consistencia y no observas ninguna mejora, tienes derecho a solicitar el reembolso total de tu inversión. Estoy tan seguro de que esto funciona que no necesito retenerte si no estás satisfecho.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB: GENERADOR -->
+    <div id="tab-generador" class="tab-content">
+      <div class="generator-grid">
+        <div class="glass-card">
+          <h2 style="margin-bottom: 8px;">Calculadora Biométrica</h2>
+          <p style="color: var(--text-muted); margin-bottom: 32px; font-size: 15px;">Ingresa tus datos exactos para que el algoritmo calcule la proporción milimétrica que tus arterias necesitan.</p>
+          
+          <div class="form-group">
+            <label class="form-label">Tu Edad</label>
+            <input type="number" id="genAge" class="form-control" placeholder="Ej: 45">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tu Peso (kg)</label>
+            <input type="number" id="genWeight" class="form-control" placeholder="Ej: 82">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nivel de Obstrucción (según lo que sientes)</label>
+            <select id="genLevel" class="form-control">
+              <option value="leve">Leve (Funciona a veces, se pierde rápido)</option>
+              <option value="moderado" selected>Moderado (Mucha dificultad para iniciar)</option>
+              <option value="severo">Severo (No responde hace meses/años)</option>
+            </select>
+          </div>
+
+          <button class="btn-primary" onclick="generateRecipe()" style="margin-top: 32px;">
+            <i class="ri-cpu-line"></i> GENERAR MI RECETA EXACTA
+          </button>
+        </div>
+
+        <div class="recipe-result">
+          <div id="recipeEmpty" style="text-align: center; color: var(--text-muted); opacity: 0.5;">
+            <i class="ri-flask-line" style="font-size: 64px; margin-bottom: 16px; display: block;"></i>
+            Ingresa tus datos y haz clic en "Generar" para ver tu protocolo personalizado.
+          </div>
+
+          <div id="recipeLoading" class="loading-spinner">
+            <div class="spinner"></div>
+            <p style="font-weight: 500; color: var(--primary);">Calibrando ingredientes...</p>
+          </div>
+
+          <div id="recipeContent" class="recipe-content">
+            <div style="display: inline-block; background: rgba(16, 185, 129, 0.2); color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 16px; text-transform: uppercase;">
+              ✓ Análisis Completado
+            </div>
+            <h2 style="margin-bottom: 24px; font-size: 24px;">Tu Fórmula Personalizada</h2>
+            
+            <div class="recipe-ingredient">
+              <div class="ing-icon"><i class="ri-magic-fill"></i></div>
+              <div>
+                <div style="font-size: 18px; font-weight: 600; color: white;" id="resBaking">1/2 Cucharadita</div>
+                <div style="font-size: 14px; color: var(--text-muted);">Bicarbonato de Sodio (Sin Aluminio)</div>
+              </div>
+            </div>
+            
+            <div class="recipe-ingredient">
+              <div class="ing-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--accent);"><i class="ri-drop-fill"></i></div>
+              <div>
+                <div style="font-size: 18px; font-weight: 600; color: white;" id="resActivator">Medio Limón exprimido</div>
+                <div style="font-size: 14px; color: var(--text-muted);">Activador Ácido</div>
+              </div>
+            </div>
+
+            <div class="recipe-ingredient">
+              <div class="ing-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;"><i class="ri-cup-fill"></i></div>
+              <div>
+                <div style="font-size: 18px; font-weight: 600; color: white;" id="resWater">200 ml</div>
+                <div style="font-size: 14px; color: var(--text-muted);">Agua Mineral (Tibia)</div>
+              </div>
+            </div>
+
+            <div style="margin-top: 24px; padding: 16px; background: rgba(0,0,0,0.2); border-radius: 12px; border-left: 3px solid var(--primary);">
+              <p style="font-size: 14px; color: #cbd5e1; line-height: 1.5;"><strong>Instrucción Específica para ti:</strong> <span id="resExtra">Debido a tu perfil, toma esta mezcla estrictamente en ayunas.</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: LISTA -->
+    <div id="tab-lista" class="tab-content">
+      <div class="glass-card" style="max-width: 800px; margin: 0 auto;">
+        <div style="text-align: center; margin-bottom: 40px;">
+          <h2 style="font-size: 28px; margin-bottom: 8px;">Lista de Supermercado Interactiva</h2>
+          <p style="color: var(--text-muted);">Haz clic en los elementos a medida que los vayas comprando para tacharlos de la lista.</p>
+        </div>
+
+        <div class="checklist">
+          <!-- Item 1 -->
+          <div class="check-item" onclick="this.classList.toggle('done')">
+            <div class="check-box"><i class="ri-check-line"></i></div>
+            <div>
+              <div class="item-text">Bicarbonato de Sodio (Marca de calidad)</div>
+              <div class="item-desc">Asegúrate de que el empaque diga "Sin Aluminio" (Aluminum-free). Es vital para la limpieza arterial.</div>
+            </div>
+          </div>
+          <!-- Item 2 -->
+          <div class="check-item" onclick="this.classList.toggle('done')">
+            <div class="check-box"><i class="ri-check-line"></i></div>
+            <div>
+              <div class="item-text">Limones Orgánicos (Malla de 1kg)</div>
+              <div class="item-desc">Necesitamos el ácido cítrico puro para activar el bicarbonato. Evita los jugos de limón embotellados.</div>
+            </div>
+          </div>
+          <!-- Item 3 -->
+          <div class="check-item" onclick="this.classList.toggle('done')">
+            <div class="check-box"><i class="ri-check-line"></i></div>
+            <div>
+              <div class="item-text">Vinagre de Sidra de Manzana (Opcional)</div>
+              <div class="item-desc">Busca el que dice "Con la Madre" (With the Mother). Sirve como activador alternativo al limón si tienes acidez.</div>
+            </div>
+          </div>
+          <!-- Item 4 -->
+          <div class="check-item" onclick="this.classList.toggle('done')">
+            <div class="check-box"><i class="ri-check-line"></i></div>
+            <div>
+              <div class="item-text">Agua Mineral de Manantial</div>
+              <div class="item-desc">Evita el agua del grifo porque el cloro interfiere con la alcalinización sistémica del protocolo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: CRONOGRAMA -->
+    <div id="tab-cronograma" class="tab-content">
+      <div class="glass-card" style="max-width: 800px; margin: 0 auto;">
+        <h2 style="text-align: center; margin-bottom: 16px;">Cronograma de Limpieza Arterial</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 32px;">Sigue estos horarios durante los primeros 21 días. La constancia en el horario es lo que destruye las placas.</p>
+
+        <div class="timeline">
+          
+          <div class="time-event accent">
+            <div class="time-dot"><i class="ri-sun-fill"></i></div>
+            <div class="time-content">
+              <div class="time-title">Fase 1: Activación en Ayunas <span>07:00 AM - 09:00 AM</span></div>
+              <p style="color: var(--text-muted); line-height: 1.6; margin-top: 12px;">
+                <strong>Qué hacer:</strong> Toma tu receta generada apenas te levantes. No consumas alimentos sólidos hasta 30 minutos después.<br>
+                <strong>Por qué funciona:</strong> En ayunas, el cuerpo absorbe la solución al 100%, llevando los agentes destructores de placa directamente al torrente sanguíneo sin interferencia gástrica.
+              </p>
+            </div>
+          </div>
+
+          <div class="time-event">
+            <div class="time-dot"><i class="ri-restaurant-fill"></i></div>
+            <div class="time-content">
+              <div class="time-title">Mantenimiento de Hidratación <span>Durante el día</span></div>
+              <p style="color: var(--text-muted); line-height: 1.6; margin-top: 12px;">
+                <strong>Qué hacer:</strong> Bebe al menos 2 litros de agua mineral. No añadas bicarbonato en este horario.<br>
+                <strong>Por qué funciona:</strong> Las placas cristalizadas que fueron ablandadas en la mañana necesitan líquido para ser expulsadas por la orina. Si no bebes agua, la placa se vuelve a asentar.
+              </p>
+            </div>
+          </div>
+
+          <div class="time-event">
+            <div class="time-dot"><i class="ri-moon-fill"></i></div>
+            <div class="time-content">
+              <div class="time-title">Refuerzo Nocturno (Solo casos severos) <span>Antes de dormir</span></div>
+              <p style="color: var(--text-muted); line-height: 1.6; margin-top: 12px;">
+                <strong>Qué hacer:</strong> Si la calculadora te indicó "Severo", toma media dosis (solo 1/4 de cucharadita + medio limón + 100ml de agua) justo antes de dormir.<br>
+                <strong>Por qué funciona:</strong> Durante la fase de sueño REM, tu cuerpo intenta generar erecciones naturales. El refuerzo nocturno facilita que la sangre irrigue el área sin encontrar resistencia.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // Tab switching logic
+    function switchTab(tabId, element) {
+      // Update nav styles
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      element.classList.add('active');
+
+      // Update page title
+      document.getElementById('pageTitle').innerText = element.querySelector('span').innerText;
+
+      // Switch content
+      document.querySelectorAll('.tab-content').forEach(el => {
+        el.classList.remove('active');
+      });
+      document.getElementById('tab-' + tabId).classList.add('active');
+
+      // Close sidebar on mobile
+      if(window.innerWidth <= 768) {
+        document.getElementById('sidebar').classList.remove('open');
+      }
+    }
+
+    // Mobile sidebar toggle
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    // Recipe Generator Logic
+    function generateRecipe() {
+      const weight = parseInt(document.getElementById('genWeight').value);
+      const age = parseInt(document.getElementById('genAge').value);
+      const level = document.getElementById('genLevel').value;
+
+      if(!weight || !age) {
+        alert("Por favor, ingresa tu edad y peso para poder calcular.");
+        return;
+      }
+
+      // Hide empty state, show loading
+      document.getElementById('recipeEmpty').style.display = 'none';
+      document.getElementById('recipeContent').classList.remove('show');
+      document.getElementById('recipeLoading').style.display = 'flex';
+
+      // Simulate calculation delay for premium feel
+      setTimeout(() => {
+        document.getElementById('recipeLoading').style.display = 'none';
+        
+        // Logic
+        let baking = "1/2 Cucharadita medidora";
+        let activator = "El jugo de medio Limón";
+        let water = "200 ml (Tibia)";
+        let extra = "Toma esta mezcla estrictamente en ayunas, 30 minutos antes del desayuno.";
+
+        if(weight > 90) {
+          baking = "3/4 de Cucharadita medidora";
+          activator = "El jugo de 1 Limón entero";
+          water = "250 ml (Tibia)";
+        }
+
+        if(level === 'severo') {
+          activator = "1 Cucharada de Vinagre de Manzana + Medio Limón";
+          extra = "Debido a la acumulación severa, toma esta mezcla en ayunas y haz una SEGUNDA TOMA (mitad de la dosis) justo antes de dormir para acelerar la limpieza nocturna.";
+        } else if (level === 'leve') {
+          extra = "Tus arterias responderán rápido. Tómalo en ayunas por solo 14 días y evalúa los resultados.";
+        }
+
+        // Apply
+        document.getElementById('resBaking').innerText = baking;
+        document.getElementById('resActivator').innerText = activator;
+        document.getElementById('resWater').innerText = water;
+        document.getElementById('resExtra').innerText = extra;
+
+        // Show result
+        document.getElementById('recipeContent').classList.add('show');
+      }, 1500);
+    }
+  </script>
+</body>
+</html>

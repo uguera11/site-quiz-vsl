@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Acelerador Avanzado de Respuesta Masculina - Dr. Carlos Jaramillo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a7a5e;
+      --secondary: #22a876;
+      --accent: #f0a800;
+      --dark: #1a2332;
+      --light: #f8f9fa;
+      --gray: #4a5568;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      background-color: #f0f2f5;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+    .page {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 60px;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      page-break-after: always;
+      position: relative;
+    }
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 800px;
+      background: linear-gradient(135deg, var(--light), #e8edf5);
+      border: 12px solid var(--primary);
+    }
+    .cover h1 {
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--dark);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+    .cover h1 span {
+      color: var(--primary);
+    }
+    .cover h2 {
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--gray);
+      margin-bottom: 50px;
+    }
+    .cover .author {
+      font-size: 22px;
+      font-weight: 700;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 40px;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(26, 122, 94, 0.4);
+    }
+    h1.section-title {
+      color: var(--primary);
+      font-size: 32px;
+      font-weight: 900;
+      border-bottom: 4px solid var(--secondary);
+      padding-bottom: 15px;
+      margin-top: 20px;
+      margin-bottom: 30px;
+    }
+    h2.subsection-title {
+      color: var(--dark);
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 40px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--accent);
+      padding-left: 15px;
+    }
+    p {
+      font-size: 17px;
+      color: var(--gray);
+      margin-bottom: 20px;
+      line-height: 1.7;
+      text-align: justify;
+    }
+    .highlight-box {
+      background: rgba(34, 168, 118, 0.08);
+      border-left: 6px solid var(--primary);
+      padding: 25px 30px;
+      margin: 30px 0;
+      border-radius: 0 12px 12px 0;
+    }
+    .highlight-box.warning {
+      background: rgba(240, 168, 0, 0.1);
+      border-left-color: var(--accent);
+    }
+    .highlight-box h3 {
+      margin-top: 0;
+      color: var(--primary);
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+    .highlight-box.warning h3 {
+      color: #b07a00;
+    }
+    ul.custom-list {
+      list-style: none;
+      padding: 0;
+      margin: 25px 0;
+    }
+    ul.custom-list li {
+      position: relative;
+      padding-left: 35px;
+      margin-bottom: 15px;
+      font-size: 17px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+    ul.custom-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 2px;
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 20px;
+    }
+    .step-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+    .step-card h3 {
+      color: var(--secondary);
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+    .step-card h3 .step-num {
+      background: var(--primary);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    table.custom-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 30px 0;
+    }
+    table.custom-table th, table.custom-table td {
+      border: 1px solid #e2e8f0;
+      padding: 15px;
+      text-align: left;
+    }
+    table.custom-table th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+    }
+    table.custom-table tr:nth-child(even) {
+      background: rgba(248, 249, 250, 1);
+    }
+    .footer {
+      position: absolute;
+      bottom: 30px;
+      left: 60px;
+      right: 60px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #a0aec0;
+      font-weight: 500;
+    }
+    @media print {
+      body { background: #fff; }
+      .page { 
+        margin: 0; 
+        padding: 40px; 
+        box-shadow: none; 
+        max-width: 100%;
+        height: auto;
+      }
+      .cover { height: 100vh; border-width: 8px; }
+      .footer { display: flex; position: fixed; bottom: 20px; left: 40px; right: 40px; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="page cover">
+  <h1>Acelerador Avanzado de<br><span>Respuesta Masculina</span></h1>
+  <h2>El Protocolo de Activación en 24 Horas</h2>
+  <div class="author">Dr. Carlos Jaramillo</div>
+</div>
+
+<!-- INTRODUCCIÓN PROFUNDA -->
+<div class="page">
+  <h1 class="section-title">Introducción: La Ciencia de la Activación</h1>
+  <p>¡Felicidades por dar el paso más importante hacia la recuperación de tu vitalidad! Al adquirir el <strong>Acelerador Avanzado de Respuesta Masculina</strong>, te has separado del 99% de los hombres que simplemente esperan pasivamente a que su situación mejore. Tú has decidido tomar el control.</p>
+  
+  <p>El Protocolo Bicarbonato que adquiriste previamente es la "fundación" de tu salud vascular. Trabaja a mediano y largo plazo para desinflamar tu cuerpo. Sin embargo, sé que en ocasiones necesitas <strong>resultados rápidos y tangibles</strong>. Necesitas que tu cuerpo responda de inmediato cuando la situación lo requiere. Para eso existe este Acelerador.</p>
+
+  <h2 class="subsection-title">Entendiendo la Fisiología de la Respuesta</h2>
+  <p>Para acelerar tu sistema, primero debes entender cómo funciona. La firmeza y el rendimiento masculino no son un evento puramente mecánico; son un evento <strong>químico y hemodinámico</strong> (de flujo sanguíneo).</p>
+  <p>Todo se resume a una molécula maestra: el <strong>Óxido Nítrico (NO)</strong>. El óxido nítrico es un gas producido por el endotelio (la capa interna de tus vasos sanguíneos) que envía una señal directa a los músculos lisos de tus arterias pélvicas para que se relajen. Cuando se relajan, las arterias se ensanchan (vasodilatación), permitiendo que un torrente de sangre a alta presión fluya y quede atrapado, generando firmeza.</p>
+
+  <div class="highlight-box">
+    <h3>El Factor de las 24 Horas</h3>
+    <p>El problema del óxido nítrico es que tiene una vida media muy corta en la sangre. Se degrada rápidamente. Por eso, no basta con tomar algo una vez; <strong>necesitas un estilo de vida de 24 horas que obligue a tu cuerpo a producir óxido nítrico constantemente</strong>. Esta guía está diseñada para saturar tu sistema vascular desde el momento en que despiertas hasta que te acuestas.</p>
+  </div>
+  
+  <div class="footer">
+    <span>Acelerador Avanzado de Respuesta Masculina</span>
+    <span>Dr. Carlos Jaramillo</span>
+  </div>
+</div>
+
+<!-- MÓDULO 1 -->
+<div class="page">
+  <h1 class="section-title">Módulo 1: Rutina Aceleradora 7X</h1>
+  <p>Esta es tu hoja de ruta diaria. Hemos dividido tu día en 7 fases estratégicas que actúan como "gatillos" para obligar a tu endotelio a bombear sangre oxigenada. Si sigues estos 7 pasos, es biológicamente imposible que tu circulación no mejore dramáticamente.</p>
+
+  <div class="step-card">
+    <h3><span class="step-num">1</span> Hidratación Plasmática (06:00 - 08:00)</h3>
+    <p>La sangre densa no fluye bien. Al despertar, tu cuerpo está deshidratado, lo que hace que tu sangre sea espesa y el corazón trabaje el doble. <strong>Acción:</strong> Bebe 600ml de agua tibia con una pizca de sal marina integral (sal celta o del Himalaya). Los minerales de la sal ayudan a que el agua entre a las células en lugar de simplemente ir al baño. Esto aumenta tu volumen sanguíneo y facilita las erecciones.</p>
+  </div>
+
+  <div class="step-card">
+    <h3><span class="step-num">2</span> Shock Térmico Vascular (En la ducha)</h3>
+    <p>El contraste de temperatura es gimnasia para tus arterias. <strong>Acción:</strong> Al finalizar tu ducha, cambia el agua a temperatura fría durante 30 segundos, luego caliente por 30 segundos. Repite 3 veces y termina con fría. Este proceso obliga a tus vasos a contraerse y dilatarse rápidamente, limpiando la placa blanda y mejorando su elasticidad.</p>
+  </div>
+
+  <div class="step-card">
+    <h3><span class="step-num">3</span> Bombeo Periférico (Post-desayuno)</h3>
+    <p>Tus pantorrillas y muslos actúan como un "segundo corazón" que bombea sangre de vuelta hacia la pelvis. <strong>Acción:</strong> Realiza 3 series de 20 elevaciones de talones (ponerse de puntillas) y 10 sentadillas libres. Este simple estímulo de 3 minutos le dice al sistema cardiovascular que abra las compuertas hacia la mitad inferior de tu cuerpo.</p>
+  </div>
+
+  <div class="footer">
+    <span>Acelerador Avanzado de Respuesta Masculina</span>
+    <span>Dr. Carlos Jaramillo</span>
+  </div>
+</div>
+
+<!-- MÓDULO 1 CONTINUACIÓN -->
+<div class="page">
+  <h1 class="section-title">Módulo 1 (Continuación)</h1>
+
+  <div class="step-card">
+    <h3><span class="step-num">4</span> Nutrición Vaso-Protectora (Almuerzo)</h3>
+    <p>La digestión pesada desvía toda tu sangre hacia el estómago, dejándote sin energía y con mala circulación pélvica. <strong>Acción:</strong> Tu comida más grande debe priorizar proteínas magras, grasas saludables (aguacate, aceite de oliva) y ser baja en carbohidratos refinados. Evita el "coma alimenticio" que aniquila la testosterona de la tarde.</p>
+  </div>
+
+  <div class="step-card">
+    <h3><span class="step-num">5</span> Descompresión Pélvica (Cada 2 horas)</h3>
+    <p>Estar sentado aplasta la arteria pudenda y el nervio perineal, causando adormecimiento y bloqueando el flujo. <strong>Acción:</strong> Cada 2 horas levántate, estira las caderas hacia adelante (como si empujaras la pelvis) y da 50 pasos. Romper el sedentarismo es innegociable.</p>
+  </div>
+
+  <div class="step-card">
+    <h3><span class="step-num">6</span> El Impulso de Óxido Nítrico (17:00)</h3>
+    <p>En la tarde, los niveles de energía y circulación suelen caer. <strong>Acción:</strong> Es el momento perfecto para tomar un té verde o consumir un jugo concentrado de remolacha. Los nitratos en este momento preparan el sistema vascular para el rendimiento nocturno.</p>
+  </div>
+
+  <div class="step-card">
+    <h3><span class="step-num">7</span> Preparación y Enfriamiento (Noche)</h3>
+    <p>La testosterona se produce y las arterias se reparan durante el sueño profundo. <strong>Acción:</strong> Consume 400mg de Glicinato de Magnesio una hora antes de dormir. Apaga pantallas azules, ya que la melatonina (hormona del sueño) es un poderoso antioxidante vascular.</p>
+  </div>
+  
+  <div class="footer">
+    <span>Acelerador Avanzado de Respuesta Masculina</span>
+    <span>Dr. Carlos Jaramillo</span>
+  </div>
+</div>
+
+<!-- MÓDULO 2 -->
+<div class="page">
+  <h1 class="section-title">Módulo 2: Protocolo Matinal de Activación</h1>
+  <p>La manera en la que abordas la primera hora de tu día determina tu potencial circulatorio. Este es el protocolo preciso, minuto a minuto, que usan los atletas de élite para optimizar su sistema circadiano y hormonal.</p>
+  
+  <table class="custom-table">
+    <thead>
+      <tr>
+        <th>Minuto</th>
+        <th>Acción a realizar</th>
+        <th>Propósito Científico</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>00 - 05</strong></td>
+        <td><strong>Respiración "Caja" (Box Breathing):</strong> Inhala en 4s, sostén en 4s, exhala en 4s, sostén sin aire en 4s. Todo por la nariz.</td>
+        <td>Al respirar estrictamente por la nariz, capturas el óxido nítrico producido en los senos paranasales y lo llevas directamente a los pulmones, oxigenando la sangre instantáneamente.</td>
+      </tr>
+      <tr>
+        <td><strong>05 - 15</strong></td>
+        <td><strong>Exposición Lumínica Directa:</strong> Sal afuera o asómate por la ventana y deja que la luz del sol temprano toque tu piel y ojos (sin mirar directo al sol).</td>
+        <td>Esta luz frena la producción de melatonina y le indica al cerebro que produzca dopamina y comience el pico de testosterona diurno. Cortisol bajo = vasos dilatados.</td>
+      </tr>
+      <tr>
+        <td><strong>15 - 25</strong></td>
+        <td><strong>Preparación del Tónico:</strong> Mezcla el Protocolo Bicarbonato como se indicó en tu guía principal y consúmelo con el estómago vacío.</td>
+        <td>Alcaliniza el sistema antes de introducir cualquier alimento, reduciendo la acidez metabólica y apagando la inflamación del endotelio.</td>
+      </tr>
+      <tr>
+        <td><strong>25 - 35</strong></td>
+        <td><strong>Activación Pélvica:</strong> Haz 3 minutos de estiramientos de cadera (postura del niño en yoga) y movilización suave del torso.</td>
+        <td>Libera la tensión fascial acumulada en la zona inguinal durante la noche, permitiendo que las arterias pélvicas tengan espacio físico para expandirse.</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <div class="highlight-box warning">
+    <h3>El mayor error matutino</h3>
+    <p>Agarrar el teléfono celular apenas abres los ojos y ver noticias estresantes o redes sociales dispara el cortisol. El cortisol constriñe las arterias inmediatamente, activando el modo "lucha o huida". Un hombre estresado no puede mantener un flujo sanguíneo óptimo.</p>
+  </div>
+  
+  <div class="footer">
+    <span>Acelerador Avanzado de Respuesta Masculina</span>
+    <span>Dr. Carlos Jaramillo</span>
+  </div>
+</div>
+
+<!-- MÓDULO 3 -->
+<div class="page">
+  <h1 class="section-title">Módulo 3: Módulo de Estabilidad y Control</h1>
+  <p>Tener la capacidad de enviar flujo sanguíneo es solo la mitad de la ecuación. La otra mitad es <strong>mantener ese flujo, controlarlo y evitar el desinflado prematuro</strong> causado por la ansiedad de rendimiento.</p>
+
+  <h2 class="subsection-title">La Neurología del Rendimiento</h2>
+  <p>La firmeza masculina es regulada por el sistema nervioso parasimpático (descanso y digestión). La eyaculación es controlada por el sistema simpático (lucha y estrés). Si te estresas o te sobreexcitas demasiado rápido, tu cuerpo activa el modo simpático: pierdes la firmeza y culminas antes de tiempo.</p>
+
+  <div class="step-card">
+    <h3 style="color: var(--primary);">Técnica 1: El Freno Diafragmático</h3>
+    <p>Cuando sientas que tu ritmo cardíaco se acelera demasiado durante la intimidad, estás entrando en estado simpático. <strong>Acción:</strong> Respira profundamente llevando el aire hacia tu estómago (no hacia el pecho). Empuja el abdomen hacia afuera. Esta respiración estimula el nervio vago, que literalmente envía un "freno químico" a tu corazón y relaja el piso pélvico, permitiendo que la firmeza se mantenga.</p>
+  </div>
+
+  <div class="step-card">
+    <h3 style="color: var(--primary);">Técnica 2: Kegels Invertidos (El secreto mejor guardado)</h3>
+    <p>Todos hablan de apretar (Kegels tradicionales), pero muy pocos hombres saben relajar. Un piso pélvico constantemente tenso "estrangula" las arterias y bloquea el flujo de sangre, causando erecciones débiles o dolorosas.</p>
+    <p><strong>Cómo hacerlo:</strong> Imagina que vas al baño e intentas orinar más rápido empujando suavemente hacia afuera. Ese es un Kegel invertido. Practica mantener esa ligera expansión (empuje hacia abajo) durante 10 segundos, 5 veces al día. Te dará un control absoluto sobre el flujo de sangre.</p>
+  </div>
+
+  <div class="step-card">
+    <h3 style="color: var(--primary);">Técnica 3: El Anclaje Sensorial</h3>
+    <p>Si la ansiedad de rendimiento ataca, tu cerebro se desconecta del cuerpo y se pierde en pensamientos negativos ("¿y si fallo de nuevo?"). <strong>Acción:</strong> Usa la técnica 5-4-3-2-1. Identifica mentalmente 5 cosas que puedes ver, 4 cosas que puedes tocar, 3 que puedes escuchar, 2 que puedes oler y 1 que puedes saborear. Esto arrastra tu mente de vuelta al momento presente y reconecta el circuito neurológico de la excitación.</p>
+  </div>
+
+  <div class="footer">
+    <span>Acelerador Avanzado de Respuesta Masculina</span>
+    <span>Dr. Carlos Jaramillo</span>
+  </div>
+</div>
+
+<!-- MÓDULO 4 -->
+<div class="page">
+  <h1 class="section-title">Módulo 4: Guía Nutricional de Apoyo Circulatorio</h1>
+  <p>Si el sistema vascular es el motor, tu nutrición es el combustible. Hemos seleccionado los alimentos más potentes clínicamente comprobados para desencadenar vasodilatación.</p>
+
+  <h2 class="subsection-title">La Farmacia de la Naturaleza: Arsenal Vasodilatador</h2>
+  <ul class="custom-list">
+    <li><strong>Remolacha (Betabel):</strong> El rey indiscutible. Contiene altísimos niveles de nitratos inorgánicos que tu cuerpo convierte directamente en Óxido Nítrico. Consumir jugo de remolacha 2 horas antes de la intimidad ofrece resultados comparables a medicamentos convencionales, sin los efectos secundarios.</li>
+    <li><strong>Sandía y su cáscara blanca:</strong> Es una de las fuentes naturales más ricas de L-Citrulina, un aminoácido que los riñones procesan para formar L-Arginina, el precursor directo del óxido nítrico.</li>
+    <li><strong>Granada:</strong> Considerada "viagra natural". Sus antioxidantes son tan potentes que evitan que el óxido nítrico se descomponga en la sangre, haciendo que sus efectos duren horas.</li>
+    <li><strong>Ajo Crudo Machacado:</strong> El ajo libera alicina solo cuando se tritura. Aumenta la enzima NOS (Óxido Nítrico Sintasa), la fábrica química que produce el gas en tus venas.</li>
+    <li><strong>Nueces y Pistachos:</strong> Excelente fuente de arginina biodisponible y grasas saludables que protegen las células endoteliales.</li>
+  </ul>
+
+  <div class="highlight-box">
+    <h3>Plan Alimenticio Acelerador (Ejemplo de 1 Día)</h3>
+    <p><strong>Desayuno:</strong> Huevos revueltos con espinacas (altas en nitratos) + 1 rebanada de pan de masa madre + Café negro sin azúcar.</p>
+    <p><strong>Almuerzo:</strong> Pechuga de pollo a la plancha + Ensalada masiva de rúcula, nueces, ajo y aceite de oliva extra virgen.</p>
+    <p><strong>Snack Tarde:</strong> 1 vaso de jugo de remolacha prensado en frío o 1 rodaja grande de sandía.</p>
+    <p><strong>Cena:</strong> Salmón (rico en Omega 3 protector vascular) + Brócoli al vapor. Ligero y desinflamatorio.</p>
+  </div>
+
+  <p><strong>⚠️ Advertencia Crítica sobre la Higiene Bucal:</strong> ¡Cuidado con el enjuague bucal comercial (Listerine, etc.)! Estos líquidos destruyen las bacterias buenas en tu lengua. Estas bacterias son absolutamente necesarias para convertir los nitratos de los vegetales en óxido nítrico. Usar enjuague bucal antibacteriano destruye tus erecciones.</p>
+  
+  <div class="footer">
+    <span>Acelerador Avanzado de Respuesta Masculina</span>
+    <span>Dr. Carlos Jaramillo</span>
+  </div>
+</div>
+
+<!-- MÓDULO 5 -->
+<div class="page">
+  <h1 class="section-title">Módulo 5: Blueprint de Eliminación de Errores</h1>
+  <p>Acelerar el coche no sirve de nada si tienes puesto el freno de mano. Estos 5 errores modernos están aniquilando la respuesta masculina. Debes eliminarlos radicalmente.</p>
+
+  <div class="step-card" style="border-left: 6px solid #e53e3e;">
+    <h3 style="color: #e53e3e;">Error #1: Consumo Oculto de Aceites de Semillas</h3>
+    <p>Aceites como la soja, canola, maíz y girasol son altamente inestables. Cuando se calientan, crean radicales libres que literalmente "raspan" y oxidan el interior de tus arterias (endotelio), impidiendo que produzcan óxido nítrico. <strong>Solución:</strong> Cocina exclusivamente con Aceite de Oliva Virgen Extra, Aceite de Aguacate, Mantequilla real o Sebo.</p>
+  </div>
+
+  <div class="step-card" style="border-left: 6px solid #e53e3e;">
+    <h3 style="color: #e53e3e;">Error #2: Desensibilización Dopaminérgica (Pornografía)</h3>
+    <p>El consumo constante de contenido para adultos sobreestimula el cerebro con dopamina sintética. El resultado es que tu cerebro se vuelve insensible al estímulo de una pareja real, causando un tipo de disfunción que es neurológica, no física. <strong>Solución:</strong> Un "ayuno de dopamina" visual de 21 días para resetear tus receptores.</p>
+  </div>
+
+  <div class="step-card" style="border-left: 6px solid #e53e3e;">
+    <h3 style="color: #e53e3e;">Error #3: Ropa Interior Demasiado Ajustada</h3>
+    <p>Los calzoncillos ajustados de materiales sintéticos elevan la temperatura testicular y comprimen el flujo sanguíneo superficial, matando la producción de testosterona. <strong>Solución:</strong> Usa boxers holgados de 100% algodón, y duerme sin ropa interior para máxima oxigenación nocturna.</p>
+  </div>
+
+  <div class="step-card" style="border-left: 6px solid #e53e3e;">
+    <h3 style="color: #e53e3e;">Error #4: Deficiencia Crónica de Magnesio</h3>
+    <p>Más del 70% de los hombres tienen deficiencia de magnesio. Este mineral es el "relajante" natural del cuerpo. Sin él, tus vasos sanguíneos permanecen rígidos e incapaces de dilatarse. <strong>Solución:</strong> Suplementar diariamente y comer semillas de calabaza, cacao puro y aguacate.</p>
+  </div>
+
+  <div class="step-card" style="border-left: 6px solid #e53e3e;">
+    <h3 style="color: #e53e3e;">Error #5: El "Síndrome de la Silla"</h3>
+    <p>El sedentarismo aplasta físicamente el área perineal, donde residen los vasos y nervios principales de tu aparato reproductor. <strong>Solución:</strong> Nunca pases más de 90 minutos sentado. Invierte en un cojín ortopédico si conduces o trabajas largas horas.</p>
+  </div>
+  
+  <div class="footer">
+    <span>Acelerador Avanzado de Respuesta Masculina</span>
+    <span>Dr. Carlos Jaramillo</span>
+  </div>
+</div>
+
+<!-- CONCLUSIÓN Y FIRMA -->
+<div class="page">
+  <h1 class="section-title">El Reto de 24 Horas: Próximos Pasos</h1>
+  <p>El conocimiento sin aplicación no sirve para nada. Ahora tienes el mapa más detallado, científico y comprobado para restaurar tu salud vascular y tu poder masculino.</p>
+  
+  <p>Te propongo el <strong>Reto de 24 horas</strong>. Comenzando mañana, quiero que implementes únicamente 3 cosas:</p>
+  <ul class="custom-list">
+    <li>Bebe el agua con sal matutina.</li>
+    <li>Evita por completo cualquier aceite inflamatorio.</li>
+    <li>Practica los Kegels invertidos y la respiración de caja 5 minutos al día.</li>
+  </ul>
+  
+  <p>Incluso con estas 3 acciones, junto con tu Protocolo Bicarbonato, notarás una diferencia radical en tu energía, en tus erecciones matutinas y en tu confianza general.</p>
+  <p>Estás en el camino correcto. La consistencia es lo que separará tu éxito del resto. ¡Adelante!</p>
+  
+  <div style="text-align: center; margin-top: 60px;">
+    <img src="../pagina/dr-carlos.png" alt="Dr. Carlos Jaramillo" style="width: 140px; height: 140px; object-fit: cover; border-radius: 50%; border: 4px solid var(--primary); margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <h3 style="font-size: 26px; color: var(--dark); margin-bottom: 5px; margin-top: 0;">Dr. Carlos Jaramillo</h3>
+    <p style="font-size: 18px; color: var(--primary); font-weight: 700; margin-top: 0;">Cardiólogo Clínico · Experto en Flujo Vascular</p>
+  </div>
+
+  <div style="margin-top: 80px; padding: 25px; background: #f8f9fa; border-radius: 12px; font-size: 13px; color: #718096; text-align: justify; line-height: 1.6; border: 1px solid #e2e8f0;">
+    <strong>Aviso Legal y Descargo de Responsabilidad:</strong> La información contenida en este documento tiene fines puramente educativos e informativos y no sustituye el consejo, diagnóstico o tratamiento médico profesional. Siempre consulte a su médico o a un proveedor de atención médica calificado si tiene alguna pregunta sobre una condición médica. Nunca ignore el consejo médico profesional ni demore en buscarlo debido a algo que haya leído en este material. Los resultados pueden variar de persona a persona. Este producto no es un medicamento.
+  </div>
+  
+  <div class="footer">
+    <span>Acelerador Avanzado de Respuesta Masculina</span>
+    <span>Dr. Carlos Jaramillo</span>
+  </div>
+</div>
+
+</body>
+</html>
